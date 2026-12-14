@@ -178,17 +178,17 @@ const RITMO = 3;
 // public/models/letras-kyn.glb): A–Z y cuatro dijes. Cada pieza trae su
 // canal de 20 mm para la tira y viene centrada en él.
 const DIJES: Record<string, string> = { '✿': 'flor', '☾': 'luna', '★': 'estrella', '♥': 'corazon' };
-// Lo que se escribió → piezas. null = espacio. Los acentos se quitan (Á→A);
-// lo que no tiene pieza (Ñ, números…) se reporta aparte.
+// Lo que se escribió → piezas. null = espacio. Los acentos se quitan (Á→A),
+// pero Ñ y Ü tienen su propia pieza; lo que no tiene (números…) se reporta aparte.
 function piezasDe(txt: string) {
   const piezas: (string | null)[] = [];
   const faltan: string[] = [];
-  for (const ch of txt) {
+  for (const ch of txt.normalize('NFC')) {
     if (DIJES[ch]) piezas.push(DIJES[ch]);
     else if (ch === ' ') piezas.push(null);
     else {
-      const l = ch === 'Ñ' ? ch : ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (/^[A-Z]$/.test(l)) piezas.push(l);
+      const l = ch === 'Ñ' || ch === 'Ü' ? ch : ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (/^[A-ZÑÜ]$/.test(l)) piezas.push(l);
       else if (!faltan.includes(ch)) faltan.push(ch);
     }
   }
