@@ -34,6 +34,14 @@
         <button type="button" class="pdp-3d-pill" data-kyncross-usar="cintura" aria-pressed="false">{{ 'products.crossbody_3d.waist' | t }}</button>
       </div>
     </div>
+    <div class="pdp-3d-tools__group" role="group" aria-label="{{ 'products.crossbody_3d.look_label' | t }}">
+      <span class="pdp-3d-tools__label">{{ 'products.crossbody_3d.look_label' | t }}</span>
+      <div class="pdp-3d-tools__pills">
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="rosa" aria-pressed="true">{{ 'products.crossbody_3d.look_pink' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="negro" aria-pressed="false">{{ 'products.crossbody_3d.look_black' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="lila" aria-pressed="false">{{ 'products.crossbody_3d.look_lilac' | t }}</button>
+      </div>
+    </div>
     <div class="pdp-3d-tools__group" data-kyncross-views role="group" aria-label="{{ 'products.crossbody_3d.view_label' | t }}" hidden>
       <span class="pdp-3d-tools__label">{{ 'products.crossbody_3d.view_label' | t }}</span>
       <div class="pdp-3d-tools__pills">
@@ -61,6 +69,10 @@
     "initial": {{ cv.options[idx] | json }},
     "engine": {{ 'kyn-crossbody.js' | asset_url | json }},
     "dracoPath": {{ draco_wrapper | split: 'draco_wasm_wrapper.js' | first | json }},
+    "looks": {
+      "rosa": {{ 'kyn3d-look-rosa.webp' | asset_url | json }},
+      "negro": {{ 'kyn3d-look-negro.webp' | asset_url | json }}
+    },
     "models": {
       "eslabon-infinito.glb": {{ 'kyn3d-eslabon-infinito.glb' | asset_url | json }},
       "d-ring.glb": {{ 'kyn3d-d-ring.glb' | asset_url | json }},

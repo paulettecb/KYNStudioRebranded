@@ -440,7 +440,42 @@ export async function montarCrossbody(
   camera.position.copy(metaCam);
   renderer.setAnimationLoop(() => cuadro(performance.now()));
 
+  // ---- el look: mismo cuerpo, otra textura ----
+  const ropa: { material: THREE.MeshStandardMaterial; original: THREE.Texture | null }[] = [];
+  ella.traverse((o) => {
+    const material = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+    if (material) ropa.push({ material, original: material.map });
+  });
+  const looks = new Map<string, Promise<THREE.Texture>>();
+  let pedido = 0;
+  async function vestir(url: string | null) {
+    const turno = ++pedido;
+    let textura: THREE.Texture | null = null;
+    if (url) {
+      if (!looks.has(url)) looks.set(url, new THREE.TextureLoader().loadAsync(url));
+      try {
+        textura = await looks.get(url)!;
+      } catch (e) {
+        looks.delete(url);
+        throw e;
+      }
+    }
+    if (turno !== pedido) return; // ya eligieron otro
+    for (const { material, original } of ropa) {
+      if (textura && original) {
+        textura.flipY = original.flipY;
+        textura.colorSpace = original.colorSpace;
+        textura.wrapS = original.wrapS;
+        textura.wrapT = original.wrapT;
+        textura.anisotropy = original.anisotropy;
+        textura.needsUpdate = true;
+      }
+      material.map = textura ?? original;
+    }
+  }
+
   return {
+    vestir,
     repetir,
     pausar: () => renderer.setAnimationLoop(null),
     seguir: () => {

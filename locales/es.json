@@ -90,6 +90,10 @@
       "name_size_mm": "letra de {{ mm }} mm"
     },
     "crossbody_3d": {
+      "look_label": "Elige su look",
+      "look_pink": "Rosa y jeans",
+      "look_black": "Todo negro",
+      "look_lilac": "Lila",
       "see_3d": "Ver en 3D",
       "thumb_label": "Ver tu crossbody en 3D",
       "canvas_label": "Tu Urban Crossbody en 3D. Arrastra para girarla.",

@@ -48,6 +48,12 @@
     var api = null;
     var loading = false;
     var finish = cfg.initial;
+    var look = 'rosa';
+
+    /* "lila" es la textura que ya trae el modelo */
+    function vestir() {
+      if (api) api.vestir((cfg.looks && cfg.looks[look]) || null).catch(function () {});
+    }
 
     function hex() { return (cfg.finishes && cfg.finishes[finish]) || '#cccccc'; }
     function setStatus(text) {
@@ -108,6 +114,7 @@
         loading = false;
         setStatus('');
         api.pintar(hex());
+        vestir();
         if (mode !== '3d') api.pausar();
       }).catch(fail);
     }
@@ -142,7 +149,17 @@
     });
     tools.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (!b || !api) return;
+      if (!b) return;
+      var nuevo = b.getAttribute('data-kyncross-look');
+      if (nuevo) {
+        look = nuevo;
+        tools.querySelectorAll('[data-kyncross-look]').forEach(function (o) {
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+        vestir();
+        return;
+      }
+      if (!api) return;
       var usar = b.getAttribute('data-kyncross-usar');
       var ver = b.getAttribute('data-kyncross-ver');
       if (usar) {
