@@ -89,6 +89,20 @@
       "name_pos_pct": "{{ percent }}% hacia la agarradera",
       "name_size_mm": "letra de {{ mm }} mm"
     },
+    "crossbody_3d": {
+      "see_3d": "Ver en 3D",
+      "thumb_label": "Ver tu crossbody en 3D",
+      "canvas_label": "Tu Urban Crossbody en 3D. Arrastra para girarla.",
+      "loading": "Armando tu crossbody…",
+      "wear_label": "Úsala",
+      "crossbody": "Crossbody",
+      "waist": "Cintura",
+      "view_label": "Acércate",
+      "view_all": "Todo",
+      "view_slider": "Slider",
+      "view_hook": "Gancho",
+      "replay": "Armar de nuevo"
+    },
     "sets": {
       "loose": "Sueltas",
       "save": "Ahorra {{ percent }}%"
