@@ -90,6 +90,8 @@
       "name_size_mm": "letra de {{ mm }} mm"
     },
     "crossbody_3d": {
+      "look_bow": "Listón rosa",
+      "look_dress": "Vestido de flores",
       "look_label": "Elige su look",
       "look_pink": "Rosa y jeans",
       "look_black": "Todo negro",

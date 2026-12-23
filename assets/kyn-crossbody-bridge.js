@@ -50,9 +50,16 @@
     var finish = cfg.initial;
     var look = 'rosa';
 
-    /* "lila" es la textura que ya trae el modelo */
+    /* "liston" y "vestido" son otro cuerpo; los demás, el del hoodie con otra textura
+       ("lila" es la que ya trae el modelo) */
     function vestir() {
-      if (api) api.vestir((cfg.looks && cfg.looks[look]) || null).catch(function () {});
+      if (!api) return;
+      var pedido = look;
+      api.cambiarCuerpo(pedido === 'liston' || pedido === 'vestido' ? pedido : 'hoodie')
+        .then(function () {
+          if (pedido === look) return api.vestir((cfg.looks && cfg.looks[pedido]) || null);
+        })
+        .catch(function () {});
     }
 
     function hex() { return (cfg.finishes && cfg.finishes[finish]) || '#cccccc'; }

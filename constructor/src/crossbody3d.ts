@@ -16,6 +16,16 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 // (tensión + colisión): puntos `p` y normal hacia fuera `n`, en coordenadas
 // del modelo. Si cambia el personaje hay que volver a calcularlo.
 import CAIDA from './crossbody-vueltas.json';
+import CAIDA_LISTON from './crossbody-vueltas-liston.json';
+import CAIDA_VESTIDO from './crossbody-vueltas-vestido.json';
+
+// cada cuerpo: su modelo y por dónde le cae la correa
+const CUERPOS = {
+  hoodie: { modelo: 'personaje-lila', caida: CAIDA },
+  liston: { modelo: 'personaje-liston', caida: CAIDA_LISTON },
+  vestido: { modelo: 'personaje-vestido', caida: CAIDA_VESTIDO },
+};
+export type Cuerpo = keyof typeof CUERPOS;
 
 export const TIRA_MM = 1700;
 // Lo que se comen dobleces y puntas (estimado, falta medirlo en una pieza real).
@@ -52,6 +62,7 @@ export async function montarCrossbody(
     // el tema de la tienda no tiene carpetas: ahí los archivos cambian de URL
     modelUrl?: (archivo: string) => string;
     dracoPath?: string;
+    cuerpo?: Cuerpo;
   },
 ) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -81,8 +92,9 @@ export async function montarCrossbody(
     w.add(g);
     return w;
   }
-  const [mSlider, mD, mOval, mGancho, ella] = await Promise.all(
-    ['eslabon-infinito', 'd-ring', 'eslabon-ovalado', 'mosqueton-gatillo', 'personaje-lila'].map(modelo),
+  let cuerpo: Cuerpo = opts.cuerpo ?? 'hoodie';
+  let [mSlider, mD, mOval, mGancho, ella] = await Promise.all(
+    ['eslabon-infinito', 'd-ring', 'eslabon-ovalado', 'mosqueton-gatillo', CUERPOS[cuerpo].modelo].map(modelo),
   );
 
   function girarPunta(grupo: THREE.Group, desde: number, angulo: number) {
@@ -242,13 +254,17 @@ export async function montarCrossbody(
   // Queda debajo de la mesa de armado, centrado en el círculo: así la correa
   // ya cerrada le baja por encima de la cabeza.
   const centroZ = (1300 + HUECO) / (2 * Math.PI);
-  ella.scale.setScalar(MM);
-  ella.position.set(0, -0.951 * MM - 140, centroZ);
-  ella.visible = false;
-  scene.add(ella);
+  const lugar = V(0, -0.951 * MM - 140, centroZ);
+  function parar(g: THREE.Group) {
+    g.scale.setScalar(MM);
+    g.position.copy(lugar);
+    g.visible = false;
+    scene.add(g);
+  }
+  parar(ella);
   scene.add(new THREE.HemisphereLight('#ffffff', '#6a5a50', 0.7));
   // coordenadas del modelo (antes de escalar) → mundo
-  const enElla = (x: number, y: number, z: number) => V(x, y, z).multiplyScalar(MM).add(ella.position);
+  const enElla = (x: number, y: number, z: number) => V(x, y, z).multiplyScalar(MM).add(lugar);
 
   function vuelta(d: { p: number[][]; n: number[][] }) {
     const orden = d.p.map(([x, y, z]) => enElla(x, y, z));
@@ -256,7 +272,11 @@ export async function montarCrossbody(
     const perimetro = orden.reduce((t, a, i) => t + a.distanceTo(orden[(i + 1) % orden.length]), 0);
     return { orden, fuera, perimetro };
   }
-  const vueltas = { crossbody: vuelta(CAIDA.crossbody), cintura: vuelta(CAIDA.cintura) };
+  const recorrido = (c: Cuerpo) => ({
+    crossbody: vuelta(CUERPOS[c].caida.crossbody),
+    cintura: vuelta(CUERPOS[c].caida.cintura),
+  });
+  let vueltas = recorrido(cuerpo);
 
   // ---- de la tira al mundo ----
   let cierre = 0; // 0 recta, 1 círculo cerrado
@@ -441,11 +461,45 @@ export async function montarCrossbody(
   renderer.setAnimationLoop(() => cuadro(performance.now()));
 
   // ---- el look: mismo cuerpo, otra textura ----
-  const ropa: { material: THREE.MeshStandardMaterial; original: THREE.Texture | null }[] = [];
-  ella.traverse((o) => {
-    const material = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
-    if (material) ropa.push({ material, original: material.map });
-  });
+  type Ropa = { material: THREE.MeshStandardMaterial; original: THREE.Texture | null }[];
+  function ropaDe(g: THREE.Group) {
+    const lista: Ropa = [];
+    g.traverse((o) => {
+      const material = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+      if (material) lista.push({ material, original: material.map });
+    });
+    return lista;
+  }
+  let ropa = ropaDe(ella);
+  // ---- otro cuerpo, sin recargar ----
+  const cuerpos = new Map<Cuerpo, Promise<{ g: THREE.Group; ropa: Ropa }>>([[cuerpo, Promise.resolve({ g: ella, ropa })]]);
+  let turnoCuerpo = 0;
+  async function cambiarCuerpo(nuevo: Cuerpo) {
+    const turno = ++turnoCuerpo;
+    if (!cuerpos.has(nuevo))
+      cuerpos.set(
+        nuevo,
+        modelo(CUERPOS[nuevo].modelo).then((g) => ({ g, ropa: ropaDe(g) })),
+      );
+    let listo;
+    try {
+      listo = await cuerpos.get(nuevo)!;
+    } catch (e) {
+      cuerpos.delete(nuevo);
+      throw e;
+    }
+    if (turno !== turnoCuerpo || nuevo === cuerpo) return;
+    scene.remove(ella);
+    cuerpo = nuevo;
+    ella = listo.g;
+    ropa = listo.ropa;
+    parar(ella);
+    ella.visible = puesto;
+    vueltas = recorrido(cuerpo);
+    largo = largoPara(modo);
+    trazar();
+    if (puesto) ponersela();
+  }
   const looks = new Map<string, Promise<THREE.Texture>>();
   let pedido = 0;
   async function vestir(url: string | null) {
@@ -476,6 +530,7 @@ export async function montarCrossbody(
 
   return {
     vestir,
+    cambiarCuerpo,
     repetir,
     pausar: () => renderer.setAnimationLoop(null),
     seguir: () => {

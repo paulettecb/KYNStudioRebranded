@@ -90,6 +90,8 @@
       "name_size_mm": "{{ mm }} mm letters"
     },
     "crossbody_3d": {
+      "look_bow": "Pink bow",
+      "look_dress": "Floral dress",
       "look_label": "Pick her look",
       "look_pink": "Pink & denim",
       "look_black": "All black",
