@@ -715,6 +715,7 @@ textarea.kyn-input { resize: vertical; min-height: 60px; }
 .pdp-3d-tools { display: grid; gap: 14px; margin-top: 14px; }
 .pdp-3d-tools[hidden] { display: none; }
 .pdp-3d-tools__group { display: grid; gap: 8px; }
+.pdp-3d-tools__group[hidden] { display: none; }
 .pdp-3d-tools__label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-700); }
 .pdp-3d-tools__pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pdp-3d-pill {

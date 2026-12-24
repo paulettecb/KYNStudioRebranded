@@ -1,0 +1,95 @@
+{%- comment -%}
+  Urban Crossbody en 3D en la galería del producto: se arma y el personaje se la
+  pone, como crossbody o en la cintura.
+
+  Sale con el ajuste "Constructor 3D" activo, en productos con la etiqueta
+  `crossbody-3d` que tengan la opción de la tira larga (el acabado). El motor y
+  los modelos solo se descargan al tocar "Ver en 3D".
+
+  Params: product, section.
+{%- endcomment -%}
+{%- liquid
+  assign name_larga = section.settings.option_larga | default: 'Secondary Finish' | downcase | strip
+  assign idx = -1
+  for option in product.options_with_values
+    assign oname = option.name | downcase | strip
+    if oname == name_larga
+      assign idx = forloop.index0
+    endif
+  endfor
+-%}
+{%- if section.settings.enable_3d and product.tags contains 'crossbody-3d' and idx >= 0 -%}
+  {%- assign cv = product.selected_or_first_available_variant -%}
+  {%- assign draco_wrapper = 'kyn3d-draco_wasm_wrapper.js' | asset_url -%}
+  <div class="pdp-3d" data-kyncross data-section-id="{{ section.id }}" hidden>
+    <canvas class="pdp-3d__canvas" aria-label="{{ 'products.crossbody_3d.canvas_label' | t }}"></canvas>
+    <span class="pdp-3d__hint" data-kyncross-hint aria-hidden="true">{{ 'products.constructor.drag_hint' | t }}</span>
+    <p class="pdp-3d__status" data-kyncross-status role="status" hidden></p>
+  </div>
+  <div class="pdp-3d-tools" data-kyncross-tools hidden>
+    <div class="pdp-3d-tools__group" role="group" aria-label="{{ 'products.crossbody_3d.wear_label' | t }}">
+      <span class="pdp-3d-tools__label">{{ 'products.crossbody_3d.wear_label' | t }}</span>
+      <div class="pdp-3d-tools__pills">
+        <button type="button" class="pdp-3d-pill" data-kyncross-usar="crossbody" aria-pressed="false">{{ 'products.crossbody_3d.crossbody' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-usar="cintura" aria-pressed="false">{{ 'products.crossbody_3d.waist' | t }}</button>
+      </div>
+    </div>
+    <div class="pdp-3d-tools__group" role="group" aria-label="{{ 'products.crossbody_3d.look_label' | t }}">
+      <span class="pdp-3d-tools__label">{{ 'products.crossbody_3d.look_label' | t }}</span>
+      <div class="pdp-3d-tools__pills">
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="rosa" aria-pressed="true">{{ 'products.crossbody_3d.look_pink' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="negro" aria-pressed="false">{{ 'products.crossbody_3d.look_black' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="lila" aria-pressed="false">{{ 'products.crossbody_3d.look_lilac' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="liston" aria-pressed="false">{{ 'products.crossbody_3d.look_bow' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-look="vestido" aria-pressed="false">{{ 'products.crossbody_3d.look_dress' | t }}</button>
+      </div>
+    </div>
+    <div class="pdp-3d-tools__group" data-kyncross-views role="group" aria-label="{{ 'products.crossbody_3d.view_label' | t }}" hidden>
+      <span class="pdp-3d-tools__label">{{ 'products.crossbody_3d.view_label' | t }}</span>
+      <div class="pdp-3d-tools__pills">
+        <button type="button" class="pdp-3d-pill" data-kyncross-ver="todo">{{ 'products.crossbody_3d.view_all' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-ver="slider">{{ 'products.crossbody_3d.view_slider' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-ver="gancho">{{ 'products.crossbody_3d.view_hook' | t }}</button>
+        <button type="button" class="pdp-3d-pill" data-kyncross-ver="repetir">{{ 'products.crossbody_3d.replay' | t }}</button>
+      </div>
+    </div>
+  </div>
+  <div class="pdp-seg" role="group" aria-label="{{ 'products.constructor.mode_label' | t }}" data-kyncross-seg hidden>
+    <button type="button" data-kyncross-mode="photos" aria-pressed="true">{{ 'products.constructor.photos' | t }}</button>
+    <button type="button" data-kyncross-mode="3d" aria-pressed="false">{{ 'products.crossbody_3d.see_3d' | t }}</button>
+  </div>
+  <script type="application/json" id="kyncross-config-{{ section.id }}">
+  {
+    "idx": {{ idx }},
+    "finishes": {
+      {%- for value in product.options_with_values[idx].values -%}
+        {%- capture hex -%}{% render 'color-hex', value: value %}{%- endcapture -%}
+        {{ value | json }}: {{ hex | strip | json }},
+      {%- endfor -%}
+      "": ""
+    },
+    "initial": {{ cv.options[idx] | json }},
+    "engine": {{ 'kyn-crossbody.js' | asset_url | json }},
+    "dracoPath": {{ draco_wrapper | split: 'draco_wasm_wrapper.js' | first | json }},
+    "looks": {
+      "rosa": {{ 'kyn3d-look-rosa.webp' | asset_url | json }},
+      "negro": {{ 'kyn3d-look-negro.webp' | asset_url | json }}
+    },
+    "models": {
+      "eslabon-infinito.glb": {{ 'kyn3d-eslabon-infinito.glb' | asset_url | json }},
+      "d-ring.glb": {{ 'kyn3d-d-ring.glb' | asset_url | json }},
+      "eslabon-ovalado.glb": {{ 'kyn3d-eslabon-ovalado.glb' | asset_url | json }},
+      "mosqueton-gatillo.glb": {{ 'kyn3d-mosqueton-gatillo.glb' | asset_url | json }},
+      "personaje-lila.glb": {{ 'kyn3d-personaje-lila.glb' | asset_url | json }},
+      "personaje-liston.glb": {{ 'kyn3d-personaje-liston.glb' | asset_url | json }},
+      "personaje-vestido.glb": {{ 'kyn3d-personaje-vestido.glb' | asset_url | json }}
+    },
+    "strings": {
+      "thumbLabel": {{ 'products.crossbody_3d.thumb_label' | t | json }},
+      "loading": {{ 'products.crossbody_3d.loading' | t | json }},
+      "unsupported": {{ 'products.constructor.unsupported' | t | json }}
+    }
+  }
+  </script>
+  <script src="{{ 'kyn-crossbody-bridge.js' | asset_url }}" defer></script>
+{%- endif -%}

@@ -89,6 +89,26 @@
       "name_pos_pct": "{{ percent }}% toward the handle",
       "name_size_mm": "{{ mm }} mm letters"
     },
+    "crossbody_3d": {
+      "look_bow": "Pink bow",
+      "look_dress": "Floral dress",
+      "look_label": "Pick her look",
+      "look_pink": "Pink & denim",
+      "look_black": "All black",
+      "look_lilac": "Lilac",
+      "see_3d": "See it in 3D",
+      "thumb_label": "See your crossbody in 3D",
+      "canvas_label": "Your Urban Crossbody in 3D. Drag to rotate it.",
+      "loading": "Assembling your crossbody…",
+      "wear_label": "Wear it",
+      "crossbody": "Crossbody",
+      "waist": "Waist",
+      "view_label": "Look closer",
+      "view_all": "Everything",
+      "view_slider": "Slider",
+      "view_hook": "Clasp",
+      "replay": "Assemble again"
+    },
     "sets": {
       "loose": "Separately",
       "save": "Save {{ percent }}%"

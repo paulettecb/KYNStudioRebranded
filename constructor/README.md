@@ -69,3 +69,18 @@ api.setNombreTexto('KENNA ♥'); api.irPaso(4); api.enfocarNombre();   // las le
 api.setNombre({ alto: 34, pos: 40 }); api.analizarNombre('ÑUS 3');   // → { piezas, faltan: ['Ñ','3'] }
 api.pause(); api.resume(); api.destroy();
 ```
+
+## Urban Crossbody (`assets/kyn-crossbody.js`)
+
+Paquete aparte: `snippets/pdp-3d-crossbody.liquid` + `assets/kyn-crossbody-bridge.js`.
+Aparece en productos con la etiqueta `crossbody-3d` (ajuste "Activar el
+constructor 3D" encendido). La fuente vive en `kyn-catalogo/src/lib/crossbody3d.ts`:
+
+```bash
+sh copiar-crossbody.sh /ruta/a/kyn-catalogo
+npm run typecheck
+npm run build:crossbody
+```
+
+El recorrido sobre el personaje está precalculado (`crossbody-vueltas.json`); si
+cambia el personaje hay que recalcularlo en kyn-catalogo.
