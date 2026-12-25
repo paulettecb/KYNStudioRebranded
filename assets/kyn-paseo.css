@@ -1,0 +1,308 @@
+/* Arma tu paseo (3D). Sale de kyn-catalogo/src/pages/crossbody.astro */
+  .paseo {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px;
+    text-align: center;
+  }
+  .paseo__titulo {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+  }
+  .paseo__estado {
+    position: absolute;
+    inset: auto 0 45% 0;
+    margin: 0 auto;
+    width: max-content;
+    max-width: 90%;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--periwinkle-900);
+  }
+  .paseo__estado[hidden] {
+    display: none;
+  }
+  .paseo__marco {
+    position: relative;
+    height: min(70svh, 620px);
+    border-radius: 16px;
+  }
+  /* la escena del parque: la ancha en compu, la alta en celular */
+  .paseo__marco {
+    isolation: isolate;
+    overflow: hidden;
+  }
+  /* el fondo va aparte para poder desenfocarlo de cerca */
+  .paseo__marco::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+    transition:
+      transform 0.6s,
+      filter 0.6s;
+  }
+  .paseo__marco--cerca::before {
+    transform: scale(1.12);
+    filter: blur(5px);
+  }
+  .paseo canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .paseo button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .paseo__hoja[hidden] {
+    display: none;
+  }
+  /* la escena no se enseña hasta que está toda puesta */
+  .paseo__marco canvas {
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .paseo--lista .paseo__marco canvas {
+    opacity: 1;
+  }
+  .paseo--lista .paseo__marco.paseo--cambia canvas {
+    opacity: 0;
+  }
+  /* el corazón va sobre la mano o el gancho; la etiqueta, del lado de Kenna */
+  .paseo button.paseo__asa {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    width: 44px;
+    height: 44px;
+    transform: translate(calc(-50% - 24px), -50%);
+    justify-content: center;
+    animation: paseo-respira 4s ease-in-out infinite;
+  }
+  .paseo button.paseo__asa[hidden] {
+    display: none;
+  }
+  .paseo button.paseo__asa:focus-visible,
+  .paseo button.paseo__asa:hover {
+    animation: none;
+  }
+  .paseo__asa i {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 5px rgb(247 201 222 / 0.65),
+      0 6px 16px rgb(47 54 88 / 0.22);
+  }
+  .paseo__asa svg {
+    width: 20px;
+    height: 23px;
+    fill: var(--pop-magenta-soft);
+    stroke: var(--pop-magenta);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: paseo-late 1.8s ease-in-out infinite;
+  }
+  .paseo__asa span {
+    position: absolute;
+    right: 46px;
+    padding: 7px 15px;
+    border: 1.5px solid var(--periwinkle-300);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--periwinkle-900);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgb(47 54 88 / 0.18);
+  }
+  .paseo button.paseo__asa--der {
+    transform: translate(calc(-50% + 24px), -50%);
+  }
+  .paseo__asa--der span {
+    right: auto;
+    left: 46px;
+  }
+  .paseo__lupa {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+  .paseo__lupa[hidden] {
+    display: none;
+  }
+  .paseo .paseo__lupa button {
+    padding: 7px 13px;
+    border: 1.5px solid var(--periwinkle-300);
+    background: var(--paper);
+    color: var(--periwinkle-900);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgb(47 54 88 / 0.22);
+  }
+  .paseo .paseo__lupa button[aria-pressed='true'] {
+    border-width: 1.5px;
+    border-color: var(--periwinkle-900);
+    background: var(--periwinkle-900);
+    color: var(--paper);
+  }
+  .paseo--sincorazon .paseo__asa,
+  .paseo--cambia .paseo__asa {
+    visibility: hidden;
+  }
+  @keyframes paseo-late {
+    0%,
+    40%,
+    100% {
+      transform: scale(1);
+    }
+    20% {
+      transform: scale(1.18);
+    }
+  }
+  /* respira: aparece creciendo y se va del todo */
+  @keyframes paseo-respira {
+    0%,
+    100% {
+      scale: 0.8;
+      opacity: 0;
+    }
+    35%,
+    65% {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+  /* la etiqueta solo sale al acercarse */
+  .paseo__asa span {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .paseo button.paseo__asa--cerca {
+    animation: none;
+  }
+  .paseo__asa--cerca span,
+  .paseo__asa:focus-visible span {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paseo button.paseo__asa,
+    .paseo__asa svg {
+      animation: none;
+    }
+  }
+  .paseo__panel {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 24px;
+    background: var(--oat, #f3eee4);
+    color: var(--periwinkle-900);
+    box-shadow: 0 8px 24px rgb(47 54 88 / 0.09);
+  }
+  .paseo__tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .paseo .paseo__tabs button {
+    padding: 9px 12px;
+    border: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .paseo .paseo__tabs button[aria-selected='true'] {
+    background: var(--periwinkle-700);
+    color: #fff;
+  }
+  .paseo__hoja {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 14px;
+    min-height: 130px;
+    padding-top: 8px;
+  }
+  .paseo__tira {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .paseo__tira span {
+    width: 80px;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .paseo button.paseo__bola {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 3px solid #fff;
+    background: var(--c);
+    box-shadow: 0 2px 8px rgb(47 54 88 / 0.2);
+  }
+  .paseo button.paseo__bola[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--periwinkle-700);
+  }
+  .paseo button.paseo__uso {
+    flex-direction: column;
+    gap: 2px;
+    min-width: 120px;
+    border: 1.5px solid var(--periwinkle-300);
+    border-radius: 999px;
+    background: var(--paper);
+    font-weight: 600;
+  }
+  .paseo button.paseo__uso[aria-pressed='true'] {
+    border-color: var(--periwinkle-700);
+    background: var(--periwinkle-700);
+    color: #fff;
+  }
+  .paseo__panel button {
+    transition: transform 0.15s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+  .paseo__panel button:hover {
+    transform: translateY(-3px) scale(1.06);
+  }
+  .paseo__panel button:active {
+    transform: scale(0.92);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paseo__panel button,
+    .paseo__marco canvas {
+      transition: none;
+    }
+  }
+
+

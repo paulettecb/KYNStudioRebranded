@@ -9,6 +9,12 @@
  */
 {
   "sections": {
+    "paseo": {
+      "type": "paseo-3d",
+      "settings": {
+        "title": "Arma tu paseo"
+      }
+    },
     "hero": {
       "type": "hero",
       "blocks": {
@@ -370,6 +376,7 @@
   },
   "order": [
     "hero",
+    "paseo",
     "trust",
     "featured",
     "sets",
