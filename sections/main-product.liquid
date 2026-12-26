@@ -12,6 +12,7 @@
 {%- assign form_id = 'product-form-' | append: section.id -%}
 
 <div class="pdp-wrap" id="MainProduct-{{ section.id }}">
+  {%- unless product.gift_card? -%}{% render 'pdp-set', form_id: form_id %}{%- endunless -%}
 
   <!-- ═══════════════════════════════════════════
        GALLERY
@@ -89,8 +90,6 @@
        PRODUCT INFO
   ═══════════════════════════════════════════ -->
   <div class="pdp-info">
-
-    {%- unless product.gift_card? -%}{% render 'pdp-set', form_id: form_id %}{%- endunless -%}
 
     <!-- Breadcrumb -->
     <nav class="pdp-breadcrumb" aria-label="Breadcrumb">

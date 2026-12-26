@@ -819,7 +819,7 @@ textarea.kyn-input { resize: vertical; min-height: 60px; }
 .pdp-gallery.is-3d .pdp-marco { display: none; }
 
 /* ---------- Armar un set: barra de pasos ---------- */
-.pdp-set { background: var(--periwinkle-900); color: #fff; border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 20px; }
+.pdp-set { background: var(--periwinkle-900); color: #fff; border-radius: var(--radius-lg); padding: 18px 24px; grid-column: 1 / -1; }
 .pdp-set[hidden] { display: none; }
 .pdp-set__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .pdp-set__name { font-weight: 700; font-size: 18px; }
@@ -835,3 +835,4 @@ textarea.kyn-input { resize: vertical; min-height: 60px; }
 .pdp-wrap.is-set .pdp-qty, .pdp-wrap.is-set .shopify-payment-button, .pdp-wrap.is-set .pdp-breadcrumb { display: none; }
 .pdp-wrap.is-set .pdp-atc { white-space: normal; text-align: center; }
 .pdp-wrap.is-set .pdp-atc[aria-busy="true"] { opacity: .7; }
+@media (min-width: 901px) { .pdp-set { margin-bottom: -32px; } }
