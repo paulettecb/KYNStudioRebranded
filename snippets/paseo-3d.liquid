@@ -12,7 +12,7 @@
       <i><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 9.5C11 5 8 3 5.5 4.2C2.8 5.5 2 9.5 3.6 13C5.5 17.3 10.6 20.6 12.3 25C13 20.8 18.4 17.4 20.4 13C22 9.4 21.3 5 18.4 3.8C15.6 2.7 12.8 5 12 9.5" /></svg></i>
       <span>Cerrar asa</span>
     </button>
-    <button type="button" class="paseo__abre" data-panel aria-expanded="false">Colores</button>
+    <button type="button" class="paseo__abre" data-panel aria-expanded="false">Personaliza</button>
     <div class="paseo__lupa" role="group" aria-label="Acercarse">
       <button type="button" data-zoom="" aria-pressed="true">Todo</button>
       <button type="button" data-zoom="nombre" aria-pressed="false">Nombre</button>
@@ -21,6 +21,7 @@
     </div>
     <div class="paseo__panel" hidden>
       <div class="paseo__hoja">
+          <p class="paseo__cabeza">Colores</p>
           <div class="paseo__tira" role="group" aria-label="Crossbody">
             <span>Crossbody</span>
             <button type="button" class="paseo__bola" data-hex="#8a5a3c" style="--c:#8a5a3c" title="Brownstone" aria-label="Crossbody: Brownstone" aria-pressed="true"></button>
@@ -43,8 +44,9 @@
             <button type="button" class="paseo__bola" data-tira="#1f2b43" style="--c:#1f2b43" title="Midnight Harbor" aria-label="Correa: Midnight Harbor" aria-pressed="false"></button>
           </div>
       </div>
-      <div class="paseo__hoja">
-        <button type="button" class="paseo__uso" data-usar="crossbody" aria-pressed="true">Crossbody</button>
+      <div class="paseo__hoja paseo__hoja--uso" role="group" aria-label="Cómo se la pone">
+        <p class="paseo__cabeza">Cómo se la pone</p>
+        <button type="button" class="paseo__uso" data-usar="crossbody" aria-pressed="true">Cruzada</button>
         <button type="button" class="paseo__uso" data-usar="cintura" aria-pressed="false">Cintura</button>
       </div>
     </div>
