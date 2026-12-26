@@ -138,19 +138,22 @@ p{margin:0;}
 .kyn-badge--soft{background:var(--periwinkle-100);color:var(--periwinkle-800);}
 
 /* ---------- Product card ---------- */
-.kyn-product{background:var(--white);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;font-family:var(--font-sans);display:flex;flex-direction:column;transition:box-shadow var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out);}
-.kyn-product:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);}
-.kyn-product__media{position:relative;aspect-ratio:1/1;background:var(--oat);overflow:hidden;}
-.kyn-product__media img{width:100%;height:100%;object-fit:contain;padding:6%;box-sizing:border-box;}
-.kyn-product__media .kyn-badge{position:absolute;top:12px;left:12px;}
+/* Sin caja: la foto lleva el marco "Trazo suelto" (snippets/marco-defs.liquid) y el texto va directo sobre la pagina */
+.kyn-product{font-family:var(--font-sans);display:flex;flex-direction:column;color:inherit;transition:transform var(--dur-base) var(--ease-out);}
+.kyn-product:hover{transform:translateY(-4px);}
+.kyn-product__media{position:relative;aspect-ratio:4/5;}
+.kyn-product__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:5%;box-sizing:border-box;}
+.kyn-product__media img,.kyn-product__media .hero__media--placeholder{-webkit-clip-path:url(#kyn-marco-clip);clip-path:url(#kyn-marco-clip);}
+.kyn-product__marco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.kyn-product__media .kyn-badge{position:absolute;top:16px;left:4px;z-index:1;}
 .kyn-product__fav{position:absolute;top:10px;right:10px;}
-.kyn-product__body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;}
+.kyn-product__body{padding:14px 8px 12px;display:flex;flex-direction:column;gap:8px;flex:1;}
 .kyn-product__name{font-family:var(--font-heading);font-weight:700;font-size:18px;line-height:1.15;letter-spacing:-0.01em;color:var(--ink-900);margin:0;}
-.kyn-product__desc{font-size:13px;color:var(--text-muted);line-height:1.45;margin:0;}
-.kyn-product__row{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.kyn-product__desc{font-size:13px;color:var(--ink-700);line-height:1.45;margin:0;}
+.kyn-product__row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
 .kyn-product__price{font-family:var(--font-heading);font-weight:700;font-size:18px;color:var(--ink-900);}
 .kyn-product__swatches{display:flex;gap:6px;}
-.kyn-product__swatches i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,0.08);}
+.kyn-product__swatches i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1.5px solid var(--white);}
 
 /* ---------- Input ---------- */
 .kyn-input{font-family:var(--font-sans);font-size:15px;color:var(--ink-900);background:var(--white);border:1.5px solid var(--ink-100);border-radius:var(--radius-md);padding:13px 16px;width:100%;transition:all var(--dur-fast) var(--ease-out);}

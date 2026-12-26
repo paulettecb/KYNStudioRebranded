@@ -121,6 +121,7 @@
 
 <body class="template-{{ template.name }}{% if template.suffix != blank %}-{{ template.suffix }}{% endif %}">
 
+  {% render 'marco-defs' %}
   <a class="skip-link" href="#main-content">{{ 'general.skip_to_content' | t }}</a>
 
   {%- sections 'header-group' -%}

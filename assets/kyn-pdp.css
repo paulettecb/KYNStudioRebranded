@@ -814,6 +814,6 @@ textarea.kyn-input { resize: vertical; min-height: 60px; }
 
 /* ── Marco "Trazo suelto" de la foto principal (snippets/pdp-marco.liquid) ── */
 .pdp-main-img { aspect-ratio: 4 / 5; overflow: visible; border-radius: 0; background: none; }
-.pdp-main-img img { box-sizing: border-box; padding: 5%; background: var(--periwinkle-50); -webkit-clip-path: url(#kyn-marco-clip); clip-path: url(#kyn-marco-clip); }
+.pdp-main-img img { position: absolute; inset: 0; box-sizing: border-box; padding: 5%; background: var(--periwinkle-50); -webkit-clip-path: url(#kyn-marco-clip); clip-path: url(#kyn-marco-clip); }
 .pdp-marco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .pdp-gallery.is-3d .pdp-marco { display: none; }

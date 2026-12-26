@@ -22,7 +22,7 @@
     <div class="pdp-thumbs" id="pdp-thumbs-{{ section.id }}">
       {%- comment -%} Las fotos por color solo salen al escoger acabado, no en las miniaturas {%- endcomment -%}
       {%- assign fotos_color = "" -%}
-      {%- if product.options contains "Primary Finish" or product.handle contains "long-leash" -%}
+      {%- if product.options contains "Primary Finish" or product.handle contains "long-leash" or product.handle contains "crossbody" -%}
         {%- capture fotos_color -%}{%- for v in product.variants -%}|{{ v.featured_media.id }}|{%- endfor -%}{%- endcapture -%}
       {%- endif -%}
       {%- assign mostradas = 0 -%}
