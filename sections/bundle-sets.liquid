@@ -60,13 +60,18 @@
         {%- if pieces > 0 -%}
           <article class="set-card" {{ block.shopify_attributes }}>
             <div class="set-card__media">
-              {%- for h in uniq -%}
-                {%- assign sp = all_products[h] -%}
-                {%- if sp.featured_image != blank -%}
-                  {%- assign alt = sp.title | escape -%}
-                  {{ sp.featured_image | image_url: width: 320 | image_tag: alt: alt, width: 120, height: 150, loading: 'lazy', class: 'set-card__img' }}
-                {%- endif -%}
-              {%- endfor -%}
+              {%- assign set_image = block.settings.image | default: first_product.featured_image -%}
+              {%- if set_image != blank -%}
+                {%- assign set_alt = set_image.alt | default: block.settings.name -%}
+                {{ set_image | image_url: width: 1000 | image_tag:
+                  widths: '300, 400, 600, 800, 1000',
+                  sizes: '(max-width: 900px) 90vw, 340px',
+                  alt: set_alt,
+                  loading: 'lazy',
+                  class: 'set-card__img'
+                }}
+              {%- endif -%}
+              {% render 'pdp-marco', class: 'set-card__marco' %}
             </div>
             <div class="set-card__body">
               <h3 class="set-card__name">{{ block.settings.name }}</h3>
@@ -103,22 +108,21 @@
   #bundle-sets-{{ section.id }} .sec-head h2 .spark{ font-family: {{ spark_font }}; font-size: {{ section.settings.spark_size }}px; }
   .bundle-sets__promo { margin: 12px 0 0; color: var(--ink-700); font-size: 16px; max-width: 60ch; }
   .bundle-sets__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
-  .set-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-  .set-card__media { display: flex; justify-content: center; align-items: flex-end; gap: 0; padding: 28px 24px 0; background: var(--periwinkle-50); min-height: 190px; }
-  .set-card__img { width: 120px; height: 150px; object-fit: contain; margin: 0 -14px; filter: drop-shadow(0 6px 12px rgba(47, 54, 88, .12)); }
-  .set-card__body { padding: 22px 24px 26px; display: grid; gap: 10px; align-content: start; }
+  .set-card { display: flex; flex-direction: column; min-width: 0; }
+  .set-card__media { position: relative; aspect-ratio: 1 / 1; }
+  .set-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; padding: 5%; box-sizing: border-box; -webkit-clip-path: url(#kyn-marco-clip); clip-path: url(#kyn-marco-clip); }
+  .set-card__marco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .set-card__body { padding: 16px 10px 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .set-card__name { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
   .set-card__tagline { margin: 0; color: var(--ink-700); font-size: 15px; }
-  .set-card__pieces { list-style: none; margin: 0; padding: 0; color: var(--ink-550); font-size: 14px; display: grid; gap: 2px; }
-  .set-card__price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .set-card__pieces { list-style: none; margin: 0; padding: 0; color: var(--ink-700); font-size: 14px; display: grid; gap: 2px; }
+  .set-card__price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; font-variant-numeric: tabular-nums; }
   .set-card__price strong { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
   .set-card__loose { color: var(--ink-500); font-size: 15px; }
   .set-card__price .kyn-badge { align-self: center; }
-  .set-card__cta { margin-top: 8px; justify-self: start; }
+  .set-card__cta { margin-top: 8px; align-self: flex-start; }
   @media (max-width: 900px) {
-    .bundle-sets__grid { grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
-    .set-card__media { min-height: 150px; padding-top: 20px; }
-    .set-card__img { width: 96px; height: 120px; }
+    .bundle-sets__grid { grid-template-columns: 1fr; gap: 40px; margin-top: 28px; }
   }
 </style>
 
@@ -169,6 +173,7 @@
       "settings": [
         { "type": "text", "id": "name", "label": "Nombre", "default": "The Urban Walk System" },
         { "type": "text", "id": "tagline", "label": "Una línea" },
+        { "type": "image_picker", "id": "image", "label": "Foto del set", "info": "Cuadrada. Si se deja vacía, usa la foto de la primera pieza." },
         { "type": "product", "id": "product_1", "label": "Pieza 1" },
         { "type": "product", "id": "product_2", "label": "Pieza 2" },
         { "type": "product", "id": "product_3", "label": "Pieza 3" },
