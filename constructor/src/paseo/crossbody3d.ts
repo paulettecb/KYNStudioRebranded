@@ -457,10 +457,9 @@ export async function montarCrossbody(
     gCorrea.visible = puesto;
     const reloj = quieto ? 0 : ahora / 1000;
     if (correa) moverPerro(reloj);
-    const asaMeta = asaAbierta ? 1 : 0;
-    if (verAsa && asaVa !== asaMeta) {
-      asaVa = asaMeta > asaVa ? Math.min(1, asaVa + dt / VIAJE) : Math.max(0, asaVa - dt / VIAJE);
-      verAsa(asaVa);
+    if (verAsa && asaT < DURA_ASA) {
+      asaT = quietud.matches ? DURA_ASA : Math.min(DURA_ASA, asaT + dt);
+      verAsa();
     }
     // cerrada, su puño agarra el asa; la suelta en cuanto sale de la mano
     if (correa) pegado?.agarrar(ladoPerro, 1 - suave(Math.min(1, asaVa / 0.35)));
@@ -727,20 +726,28 @@ export async function montarCrossbody(
     const largo = curva.getLength();
     const geo = cintaGeometry(largo / 1000, 260);
     const a = geo.getAttribute('position') as THREE.BufferAttribute;
+    // muchos vértices comparten corte: la curva se consulta una vez por corte
+    const cortes = new Map<number, { p: THREE.Vector3; ancho: THREE.Vector3; grueso: THREE.Vector3 }>();
     for (let i = 0; i < a.count; i++) {
       const u = Math.min(1, Math.max(0, (-a.getY(i) * 1000) / largo));
-      const p = curva.getPointAt(u);
-      const t = curva.getTangentAt(u);
-      const n = cara.clone().lerp(caraFin, suave((u - giro[0]) / (giro[1] - giro[0])));
-      const cara_ = acostar ? acostar(p, n) : n;
-      const ancho = t.clone().cross(cara_).setLength(acostar ? cara_.length() : 1);
-      const grueso = ancho.clone().cross(t).normalize();
-      p.addScaledVector(ancho, a.getX(i) * 1000).addScaledVector(grueso, a.getZ(i) * 1000);
-      a.setXYZ(i, p.x, p.y, p.z);
+      let c = cortes.get(u);
+      if (!c) {
+        const p = curva.getPointAt(u);
+        const t = curva.getTangentAt(u);
+        const n = cara.clone().lerp(caraFin, suave((u - giro[0]) / (giro[1] - giro[0])));
+        const cara_ = acostar ? acostar(p, n) : n;
+        const ancho = t.clone().cross(cara_).setLength(acostar ? cara_.length() : 1);
+        const grueso = ancho.clone().cross(t).normalize();
+        cortes.set(u, (c = { p, ancho, grueso }));
+      }
+      const x = a.getX(i) * 1000;
+      const z = a.getZ(i) * 1000;
+      a.setXYZ(i, c.p.x + c.ancho.x * x + c.grueso.x * z, c.p.y + c.ancho.y * x + c.grueso.y * z, c.p.z + c.ancho.z * x + c.grueso.z * z);
     }
     geo.computeVertexNormals();
     const malla = new THREE.Mesh(geo, mat);
     malla.frustumCulled = false;
+    malla.userData.propia = true;
     return malla;
   }
   // tornillo Chicago ya cerrado: una cabeza canalda al ras de cada cara.
@@ -756,6 +763,7 @@ export async function montarCrossbody(
       cabeza.position.z = lado * (medio + 0.5);
       const corte = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.9, 0.3), canal);
       corte.position.z = lado * (medio + 1.12);
+      cabeza.userData.propia = corte.userData.propia = true;
       g.add(cabeza, corte);
     }
     g.quaternion.setFromUnitVectors(V(0, 0, 1), normal.clone().normalize());
@@ -769,11 +777,20 @@ export async function montarCrossbody(
   // boca 90° sobre su eje (el destorcedor lo permite) para abrazar el alambre.
   const OJO_Y = 0.89; // barra del ojo donde abraza la tira
   const BOCA_Y = -0.72; // centro de la boca
+  const girados = new Map<THREE.Group, THREE.Group>();
   function mosqueton(base: THREE.Group, bocaX: number, gira: boolean, en: THREE.Vector3, hacia: THREE.Vector3, normal: THREE.Vector3) {
     const k = 75 / 1.9; // 7.5 cm, como en el constructor
-    const copia = base.clone(true);
+    let molde = base;
+    if (gira) {
+      // girarle la boca cuesta: se hace una vez y las copias comparten la pieza
+      molde = girados.get(base)!;
+      if (!molde) {
+        girados.set(base, (molde = base.clone(true)));
+        girarBoca(molde);
+      }
+    }
+    const copia = molde.clone(true);
     copia.visible = true;
-    if (gira) girarBoca(copia);
     const y = hacia.clone().normalize();
     const z = normal.clone().addScaledVector(y, -normal.dot(y)).normalize();
     const x = y.clone().cross(z);
@@ -915,12 +932,33 @@ export async function montarCrossbody(
   }
   // el asa: abierta y enganchada a la crossbody, o cerrada en su mano
   let asaAbierta = true;
-  // al abrir o cerrar, la correa viaja de su mano al anillo D (0 cerrada, 1
-  // enganchada); ni la cámara ni su brazo se mueven
-  const CUADROS = 40;
-  const VIAJE = 1.3; // segundos
-  let asaVa = 1;
-  let verAsa: ((va: number) => void) | null = null;
+  // Al abrir o cerrar, la correa viaja de su mano al anillo D; ni la cámara ni
+  // su brazo se mueven. El gancho va por delante, cada tramo lo sigue un poco
+  // tarde, la tira cuelga en el camino y al llegar se mece hasta quedarse quieta
+  const VIAJE = 1; // segundos que tarda el gancho
+  const RETRASO = 0.07; // cuánto tarde va cada punto respecto al anterior
+  const DURA_ASA = VIAJE + 6 * RETRASO + 1.1;
+  const quietud = matchMedia('(prefers-reduced-motion: reduce)');
+  let asaT = DURA_ASA; // tiempo desde que se tocó; en DURA_ASA ya está quieta
+  let asaVa = 1; // dónde va el gancho: 0 en su mano, 1 enganchado
+  let verAsa: (() => void) | null = null;
+  // dónde va cada uno de los 7 puntos (gancho → unión) y cuánto se desvía
+  function pose(t: number, fuera: THREE.Vector3) {
+    const es: number[] = [];
+    const mov: THREE.Vector3[] = [];
+    for (let i = 0; i < 7; i++) {
+      const c = THREE.MathUtils.clamp((t - i * RETRASO) / VIAJE, 0, 1);
+      const p = c * c * c * (c * (c * 6 - 15) + 10);
+      es.push(asaAbierta ? p : 1 - p);
+      // las puntas van sujetas; la unión, que cuelga, también se mece
+      const w = Math.sin((Math.PI * i) / 6) + (i === 6 ? 0.75 : 0);
+      const tau = t - VIAJE * 0.8 - i * RETRASO;
+      const fin = 1 - suave((t - DURA_ASA + 0.4) / 0.4);
+      const mece = tau > 0 ? Math.sin(tau * Math.PI * 3.4) * Math.exp(-tau * 3.2) * fin : 0;
+      mov.push(fuera.clone().multiplyScalar(48 * mece * w).add(V(0, (-75 * Math.sin(Math.PI * p) - 34 * mece) * w, 0)));
+    }
+    return { es, mov };
+  }
   // dónde poner el botón: sobre el gancho (abierta) o sobre su mano (cerrada)
   const enAnillo = new THREE.Vector3();
   const enMano = new THREE.Vector3();
@@ -1006,6 +1044,7 @@ export async function montarCrossbody(
       deNombre.copy(n); // todas miran casi igual
       const letras = new THREE.Mesh(geo, rosa);
       letras.frustumCulled = false;
+      letras.userData.propia = true;
       return letras;
     });
   }
@@ -1144,14 +1183,16 @@ export async function montarCrossbody(
     const curvaDe = (p: THREE.Vector3[]) => new THREE.CatmullRomCurve3(p, false, 'centripetal');
     const deCara = (n: THREE.Vector3, t: THREE.Vector3) => n.clone().addScaledVector(t, -n.dot(t)).normalize();
 
-    // una foto de la correa: e = 0 cerrada en su mano, 1 abierta en la crossbody
-    const foto = (e: number) => {
+    // una foto de la correa: cada punto va de 0 (cerrada en su mano) a 1
+    // (abierta en la crossbody), con lo que se desvía en el camino
+    const foto = (es: number[], mov: THREE.Vector3[]) => {
       const piezas: THREE.Object3D[] = [];
-      const vuelo = Math.sin(Math.PI * e) * 75; // el gancho sale al frente al moverse
-      const puntos = abierta.map((q, i) => cerrada[i].clone().lerp(q, e).addScaledVector(fuera, vuelo * (1 - i / 6)));
-      const boca = bocaC.clone().lerp(agarre, e).addScaledVector(fuera, vuelo);
-      const hacer = haciaC.clone().lerp(cuelga, e).normalize();
-      const plano = lateral.clone().lerp(cara, e).normalize();
+      const [e0, em, e6] = [es[0], es[3], es[6]];
+      const vuelo = (e: number) => Math.sin(Math.PI * e) * 75; // sale al frente al moverse
+      const puntos = abierta.map((q, i) => cerrada[i].clone().lerp(q, es[i]).addScaledVector(fuera, vuelo(es[i]) * (1 - i / 6)).add(mov[i]));
+      const boca = bocaC.clone().lerp(agarre, e0).addScaledVector(fuera, vuelo(e0));
+      const hacer = haciaC.clone().lerp(cuelga, e0).normalize();
+      const plano = lateral.clone().lerp(cara, e0).normalize();
       const hook = mosqueton(mPerno!, 0.18, true, boca, hacer, plano);
       piezas.push(hook.g);
       puntos[0].copy(hook.ojo);
@@ -1173,7 +1214,7 @@ export async function montarCrossbody(
       const palma = puno?.palma;
       const acostar = palma
         ? (p: THREE.Vector3, n: THREE.Vector3) => {
-            const w = (1 - e) * suave(1.6 - p.distanceTo(hueco) / 45);
+            const w = (1 - em) * suave(1.6 - p.distanceTo(hueco) / 45);
             const cara = n.normalize().lerp(n.dot(palma) < 0 ? palma.clone().negate() : palma, w);
             return cara.setLength(1 - 0.5 * w); // el puño la aprieta
           }
@@ -1184,12 +1225,17 @@ export async function montarCrossbody(
       for (const d of [38, 62]) piezas.push(tornilloCorrea(eje.getPointAt(d / largoAsa), deCara(hook.z, eje.getTangentAt(d / largoAsa))));
 
       // la tira larga, de la unión al collar
-      const baja = V(0, -1, 0).lerp(sube.clone().negate(), e).normalize();
+      const baja = V(0, -1, 0).lerp(sube.clone().negate(), e6).normalize();
       // una sola comba redonda: sale como cuelga de la unión y llega alineada
       // con el tramo derecho del gancho
       const desde = union.clone().addScaledVector(baja, 38);
       const tiro = desde.distanceTo(llega) * 0.45;
-      const resto = new THREE.CubicBezierCurve3(desde, desde.clone().addScaledVector(baja, tiro), llega.clone().addScaledVector(rumbo, -tiro), llega).getSpacedPoints(48);
+      const resto = new THREE.CubicBezierCurve3(
+        desde,
+        desde.clone().addScaledVector(baja, tiro).addScaledVector(mov[6], 1.6),
+        llega.clone().addScaledVector(rumbo, -tiro).add(mov[6]),
+        llega,
+      ).getSpacedPoints(48);
       for (const q of resto) q.y = Math.max(suelo, q.y);
       resto.push(colaL[1]);
       const punta = doblez(fin.ojo, rumbo.clone().negate(), fin.z); // entra derecho al ojo
@@ -1204,7 +1250,6 @@ export async function montarCrossbody(
       const nombre = nombreEnTira(new THREE.CatmullRomCurve3(larga, false, 'centripetal'));
       const marco = new THREE.Box3();
       for (const m of nombre) marco.expandByObject(m);
-      nombres.set(e, { en: marco.getCenter(new THREE.Vector3()), de: deNombre.clone() });
       piezas.push(...nombre);
       for (const d of [15, -15]) piezas.push(tornilloCorrea(union.clone().addScaledVector(sube, d), caraU, 2.6));
       for (const t of punta.tornillos) piezas.push(tornilloCorrea(t, fin.z));
@@ -1236,33 +1281,43 @@ export async function montarCrossbody(
       // todo sigue al anillo D de la crossbody: junto a él se mueve igual y
       // hacia el collar cada vez menos; cerrada en la mano, no
       const lejos = Math.max(1, agarre.distanceTo(fin.ojo));
-      const pesa = (p: THREE.Vector3) => e * suave(p.distanceTo(fin.ojo) / lejos);
+      const pesa = (p: THREE.Vector3) => e0 * suave(p.distanceTo(fin.ojo) / lejos);
       for (const o of piezas) {
         const malla = o as THREE.Mesh;
         // las tiras son mallas sueltas: se deforman punto por punto
         if (malla.isMesh) movil(malla, pesa);
         else Object.assign(o.userData, { base: o.position.clone(), pesa: pesa(o.position) });
       }
-      hook.g.userData.pesa = e;
-      return piezas;
+      hook.g.userData.pesa = e0;
+      return { piezas, en: marco.getCenter(new THREE.Vector3()), de: deNombre.clone() };
     };
 
-    const fotos = new Map<number, THREE.Object3D[]>();
-    const nombres = new Map<number, { en: THREE.Vector3; de: THREE.Vector3 }>();
-    let puestas: THREE.Object3D[] = [];
-    verAsa = (va: number) => {
-      const e = suave(Math.round(va * CUADROS) / CUADROS);
-      if (!fotos.has(e)) fotos.set(e, foto(e));
-      const nuevas = fotos.get(e)!;
-      if (nuevas === puestas) return;
-      if (puestas.length) gCorrea.remove(...puestas);
-      gCorrea.add(...(puestas = nuevas));
-      enNombre.copy(nombres.get(e)!.en);
-      deNombre.copy(nombres.get(e)!.de);
+    // quieta se guarda; en movimiento se arma cada cuadro y se suelta el anterior
+    const guardadas = new Map<boolean, ReturnType<typeof foto>>();
+    let puesta: ReturnType<typeof foto> | null = null;
+    verAsa = () => {
+      const quieta = asaT >= DURA_ASA;
+      const { es, mov } = pose(asaT, fuera);
+      asaVa = es[0];
+      let nueva = quieta ? guardadas.get(asaAbierta) : undefined;
+      if (!nueva) {
+        nueva = foto(es, mov);
+        if (quieta) guardadas.set(asaAbierta, nueva);
+      }
+      if (puesta && puesta !== nueva) {
+        gCorrea.remove(...puesta.piezas);
+        if (![...guardadas.values()].includes(puesta)) {
+          for (const o of puesta.piezas) o.traverse((m) => m.userData.propia && (m as THREE.Mesh).geometry.dispose());
+        }
+      }
+      puesta = nueva;
+      gCorrea.add(...nueva.piezas);
+      enNombre.copy(nueva.en);
+      deNombre.copy(nueva.de);
     };
     enAnillo.copy(agarre);
     enMano.copy(hueco);
-    verAsa(asaVa);
+    verAsa();
     gCorrea.add(sombra(lugar.x, lugar.z, 520, 330));
     if (mPerro) gCorrea.add(sombra(mPerro.position.x, mPerro.position.z, 480, 520));
   }
@@ -1312,6 +1367,8 @@ export async function montarCrossbody(
     // devuelve si quedó abierta
     alternarAsa: () => {
       asaAbierta = !asaAbierta;
+      // si iba a la mitad, se regresa desde donde va
+      asaT = asaT < VIAJE ? VIAJE - asaT : 0;
       return asaAbierta;
     },
     ponerCorrea: async (colores: { corta: string; larga: string } | null) => {

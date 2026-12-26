@@ -41,22 +41,6 @@ function montar(raiz: HTMLElement) {
     };
     seguir();
 
-    // acercarse (mouse o dedo) enseña qué hace el corazón
-    let adios = 0;
-    const cerca = (e: PointerEvent) => {
-      const r = corazon.getBoundingClientRect();
-      clearTimeout(adios);
-      corazon.classList.toggle('paseo__asa--cerca', Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) < 80);
-    };
-    const luego = () => {
-      clearTimeout(adios);
-      adios = window.setTimeout(() => corazon.classList.remove('paseo__asa--cerca'), 1600);
-    };
-    marco.addEventListener('pointermove', cerca);
-    marco.addEventListener('pointerdown', cerca);
-    marco.addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && luego());
-    marco.addEventListener('pointercancel', luego);
-    marco.addEventListener('pointerleave', luego);
 
     const marcar = (grupo: ArrayLike<Element>, btn: Element) => {
       for (const b of Array.from(grupo)) b.setAttribute('aria-pressed', String(b === btn));

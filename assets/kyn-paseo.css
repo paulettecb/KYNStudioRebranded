@@ -83,68 +83,6 @@
   .paseo--lista .paseo__marco canvas {
     opacity: 1;
   }
-  /* el corazón va sobre la mano o el gancho; la etiqueta, del lado de Kenna */
-  .paseo button.paseo__asa {
-    position: absolute;
-    padding: 0;
-    border: 0;
-    width: 44px;
-    height: 44px;
-    transform: translate(calc(-50% - 24px), -50%);
-    justify-content: center;
-    animation: paseo-respira 4s ease-in-out infinite;
-  }
-  .paseo button.paseo__asa[hidden] {
-    display: none;
-  }
-  .paseo button.paseo__asa:focus-visible,
-  .paseo button.paseo__asa:hover {
-    animation: none;
-  }
-  .paseo__asa i {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--paper);
-    box-shadow:
-      0 0 0 5px rgb(247 201 222 / 0.65),
-      0 6px 16px rgb(47 54 88 / 0.22);
-  }
-  .paseo__asa svg {
-    width: 20px;
-    height: 23px;
-    fill: var(--pop-magenta-soft);
-    stroke: var(--pop-magenta);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    animation: paseo-late 1.8s ease-in-out infinite;
-  }
-  .paseo__asa span {
-    position: absolute;
-    right: 46px;
-    padding: 7px 15px;
-    border: 1.5px solid var(--periwinkle-300);
-    border-radius: 999px;
-    background: var(--paper);
-    color: var(--periwinkle-900);
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    box-shadow: 0 8px 20px rgb(47 54 88 / 0.18);
-  }
-  .paseo button.paseo__asa--der {
-    transform: translate(calc(-50% + 24px), -50%);
-  }
-  .paseo__asa--der span {
-    right: auto;
-    left: 46px;
-  }
   .paseo__lupa {
     position: absolute;
     left: 50%;
@@ -185,38 +123,6 @@
     }
     20% {
       transform: scale(1.18);
-    }
-  }
-  /* respira: aparece creciendo y se va del todo */
-  @keyframes paseo-respira {
-    0%,
-    100% {
-      scale: 0.8;
-      opacity: 0;
-    }
-    35%,
-    65% {
-      scale: 1;
-      opacity: 1;
-    }
-  }
-  /* la etiqueta solo sale al acercarse */
-  .paseo__asa span {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
-  }
-  .paseo button.paseo__asa--cerca {
-    animation: none;
-  }
-  .paseo__asa--cerca span,
-  .paseo__asa:focus-visible span {
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .paseo button.paseo__asa,
-    .paseo__asa svg {
-      animation: none;
     }
   }
 .paseo .paseo__abre {
@@ -357,3 +263,70 @@
     height: min(62svh, 460px);
   }
 }
+
+  /* el corazón es un botón: va con su letrero, del lado de Kenna, y late */
+  .paseo button.paseo__asa {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 14px 4px 4px;
+    border: 1.5px solid var(--periwinkle-300);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--periwinkle-900);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow:
+      0 0 0 5px rgb(247 201 222 / 0.6),
+      0 8px 20px rgb(47 54 88 / 0.25);
+    transform: translate(calc(-100% - 14px), -135%);
+    animation: paseo-llama 2.2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .paseo button.paseo__asa--der {
+    transform: translate(14px, -135%);
+  }
+  .paseo button.paseo__asa[hidden] {
+    display: none;
+  }
+  .paseo button.paseo__asa:active {
+    background: var(--periwinkle-50, #eef0fa);
+  }
+  .paseo__asa i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgb(247 201 222 / 0.55);
+  }
+  .paseo__asa svg {
+    width: 17px;
+    height: 20px;
+    fill: var(--pop-magenta-soft);
+    stroke: var(--pop-magenta);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: paseo-late 1.8s ease-in-out infinite;
+  }
+  @keyframes paseo-llama {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.07;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paseo button.paseo__asa,
+    .paseo__asa svg {
+      animation: none;
+    }
+  }
+
