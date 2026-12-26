@@ -273,7 +273,16 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.paseo__hoja:first-child {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.paseo__hoja:first-child .paseo__cabeza {
+  flex-basis: auto;
+}
 .paseo__hoja--uso {
+  width: 0;
+  min-width: 100%;
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--periwinkle-300);
