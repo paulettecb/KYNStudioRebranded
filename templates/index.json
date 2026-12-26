@@ -287,7 +287,7 @@
     "story": {
       "type": "story",
       "settings": {
-        "bg": "#fbfaf7",
+        "bg": "#434d80",
         "image_right": false,
         "video_1": "shopify://files/videos/mp_.mp4",
         "video_2": "shopify://files/videos/Puedes_cambiar_el_fondo_a_Peri.mp4",
@@ -296,11 +296,11 @@
         "eyebrow_size": 13,
         "title": "Creados para",
         "title_font": "sans",
-        "title_size": 40,
+        "title_size": 56,
         "spark_word": "durar!",
         "spark_font": "display",
-        "spark_size": 42,
-        "body": "<p>Cada collar y correa de KYN se corta, perfora y remacha a mano con biothane original y latón sólido. No es producción en masa — es una pieza para la vida de tu perro.</p>",
+        "spark_size": 132,
+        "body": "<p>Cada collar y correa de KYN se corta, perfora y remacha a mano con biothane original y latón sólido.</p>",
         "body_font": "sans",
         "body_size": 17,
         "cta_label": "Conoce la historia",

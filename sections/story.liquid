@@ -8,22 +8,34 @@
 {%- capture body_font -%}{% render 'font-stack', key: section.settings.body_font %}{%- endcapture -%}
 {%- capture cta_label_font -%}{% render 'font-stack', key: section.settings.cta_label_font %}{%- endcapture -%}
 
-<section id="story-{{ section.id }}" class="section story" style="background: {{ section.settings.bg }};">
+{%- comment -%} Con fondo oscuro los textos cambian a claro solos {%- endcomment -%}
+{%- assign bg_brightness = section.settings.bg | color_brightness -%}
+<section id="story-{{ section.id }}" class="section story{% if bg_brightness < 128 %} story--dark{% endif %}" style="background: {{ section.settings.bg }};">
   <div class="container">
     <div class="story__grid {% if section.settings.image_right %}story__grid--reverse{% endif %}">
       <div class="story__media{% if section.settings.video_1 != blank and section.settings.video_2 != blank %} story__media--duo{% endif %}">
         {%- if section.settings.video_1 != blank -%}
-          {{ section.settings.video_1 | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'story__video' }}
+          <div class="story__foto">
+            {{ section.settings.video_1 | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'story__video' }}
+            {% render 'pdp-marco', class: 'story__marco' %}
+          </div>
           {%- if section.settings.video_2 != blank -%}
-            {{ section.settings.video_2 | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'story__video' }}
+            <div class="story__foto">
+              {{ section.settings.video_2 | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'story__video' }}
+              {% render 'pdp-marco', class: 'story__marco' %}
+            </div>
           {%- endif -%}
         {%- elsif section.settings.image != blank -%}
-          <img src="{{ section.settings.image | image_url: width: 1200 }}"
-               srcset="{{ section.settings.image | image_url: width: 600 }} 600w,
-                       {{ section.settings.image | image_url: width: 1200 }} 1200w"
-               sizes="(min-width: 900px) 50vw, 100vw"
-               alt="{{ section.settings.image.alt | default: section.settings.title | escape }}"
-               loading="lazy" width="1200" height="1500">
+          {%- assign story_alt = section.settings.image.alt | default: section.settings.title -%}
+          <div class="story__foto">
+            {{ section.settings.image | image_url: width: 1200 | image_tag:
+              widths: '400, 600, 900, 1200',
+              sizes: '(min-width: 900px) 50vw, 100vw',
+              alt: story_alt,
+              loading: 'lazy'
+            }}
+            {% render 'pdp-marco', class: 'story__marco' %}
+          </div>
         {%- else -%}
           <div class="story__media-placeholder">{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}</div>
         {%- endif -%}
@@ -60,7 +72,7 @@
         {%- endif -%}
 
         {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
-          <a class="kyn-btn kyn-btn--ghost kyn-btn--md" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
+          <a class="kyn-btn kyn-btn--secondary kyn-btn--lg" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -78,7 +90,7 @@
   }
   #story-{{ section.id }} .h-display .spark{
     font-family: {{ spark_font }};
-    font-size: {{ section.settings.spark_size }}px;
+    font-size: min({{ section.settings.spark_size }}px, 8.8vw);
   }
   #story-{{ section.id }} .story__text{
     font-family: {{ body_font }};
@@ -88,9 +100,11 @@
     font-family: {{ cta_label_font }};
     font-size: {{ section.settings.cta_label_size }}px;
   }
+  @media (max-width: 760px){
+    #story-{{ section.id }} .h-display .spark{ font-size: min({{ section.settings.spark_size }}px, 22vw); }
+  }
   @media (max-width: 749px){
     #story-{{ section.id }} .h-display{ font-size: {{ section.settings.title_size | times: 0.73 | round }}px; }
-    #story-{{ section.id }} .h-display .spark{ font-size: {{ section.settings.spark_size | times: 0.73 | round }}px; }
   }
 </style>
 
@@ -103,7 +117,7 @@
     { "type": "checkbox", "id": "image_right", "label": "Image on right", "default": false },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "video", "id": "video_1", "label": "Video (overrides image above if set)" },
-    { "type": "video", "id": "video_2", "label": "Video 2 (optional — pairs side-by-side with Video)" },
+    { "type": "video", "id": "video_2", "label": "Video 2 (optional, pairs side by side with Video)" },
 
     { "type": "header", "content": "Eyebrow" },
     { "type": "text",  "id": "eyebrow", "label": "Eyebrow", "default": "Hecho a mano" },
@@ -131,10 +145,10 @@
         { "value": "display", "label": "Display (Friendship script)" },
         { "value": "accent", "label": "Accent (Farmhouse serif)" }
       ] },
-    { "type": "range", "id": "spark_size", "label": "Spark word size", "min": 20, "max": 80, "step": 2, "unit": "px", "default": 42 },
+    { "type": "range", "id": "spark_size", "label": "Spark word size", "min": 20, "max": 160, "step": 2, "unit": "px", "default": 42 },
 
     { "type": "header", "content": "Body text" },
-    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Cada collar y correa de KYN se corta, perfora y remacha a mano con biothane original y latón sólido. No es producción en masa — es una pieza para la vida de tu perro.</p>" },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Cada collar y correa de KYN se corta, perfora y remacha a mano con biothane original y latón sólido.</p>" },
     { "type": "select", "id": "body_font", "label": "Body font", "default": "sans",
       "options": [
         { "value": "sans", "label": "Sans (Hanken Grotesk)" },
