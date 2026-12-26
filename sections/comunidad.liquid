@@ -1,0 +1,67 @@
+{%- comment -%}
+  KYN: redes sociales en el inicio. Fotos con el marco "Trazo suelto" y botones a Instagram y TikTok.
+  Las ligas se toman de esta seccion o, si estan vacias, de Theme settings > Social media.
+{%- endcomment -%}
+{%- assign ig = section.settings.instagram | default: settings.social_instagram -%}
+{%- assign tt = section.settings.tiktok | default: settings.social_tiktok -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+
+<section id="comunidad-{{ section.id }}" class="section comunidad">
+  <div class="container comunidad__inner">
+    <div class="comunidad__text">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow comunidad__handle">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2>{{ heading }}</h2>
+      {%- if section.settings.lead != blank -%}<p class="comunidad__lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+      <div class="comunidad__btns">
+        {%- if ig != blank -%}<a class="kyn-btn kyn-btn--md comunidad__btn" href="{{ ig }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %} Instagram</a>{%- endif -%}
+        {%- if tt != blank -%}<a class="kyn-btn kyn-btn--md kyn-btn--secondary" href="{{ tt }}" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok' %} TikTok</a>{%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="comunidad__fotos">
+        {%- for block in section.blocks -%}
+          <div class="comunidad__foto" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- assign foto_alt = block.settings.image.alt | default: section.settings.title -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag:
+                widths: '200, 300, 400, 600, 800',
+                sizes: '(max-width: 900px) 32vw, 260px',
+                alt: foto_alt,
+                loading: 'lazy'
+              }}
+            {%- endif -%}
+            {% render 'pdp-marco', class: 'comunidad__marco' %}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comunidad y redes",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño", "default": "@kynstudiomx" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Acompáñanos en el paseo." },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título", "default": "paseo" },
+    { "type": "textarea", "id": "lead", "label": "Texto", "default": "Kenna, los perros que ya caminan con KYN y cómo hacemos cada pieza a mano." },
+    { "type": "header", "content": "Ligas" },
+    { "type": "paragraph", "content": "Si las dejas vacías se usan las de Theme settings > Social media." },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" }
+  ],
+  "blocks": [
+    { "type": "foto", "name": "Foto", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto", "info": "Vertical 4:5" } ] }
+  ],
+  "presets": [ { "name": "Comunidad y redes", "blocks": [ { "type": "foto" }, { "type": "foto" }, { "type": "foto" } ] } ]
+}
+{% endschema %}
