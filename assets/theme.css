@@ -327,13 +327,20 @@ p{margin:0;}
 /* ============================================================
    STORY
    ============================================================ */
-.story__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.story__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:64px;align-items:center;}
 .story__grid--reverse{direction:rtl;}
 .story__grid--reverse > *{direction:ltr;}
-.story__media img,.story__media-placeholder,.story__video{width:100%;height:auto;border-radius:var(--radius-lg);display:block;aspect-ratio:4/5;object-fit:cover;background:var(--periwinkle-50);}
-.story__media--duo{display:flex;gap:10px;}
-.story__media--duo .story__video{flex:1;min-width:0;}
-.story__body .h-display{margin:14px 0 20px;}
+.story__media-placeholder{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;background:var(--periwinkle-50);}
+.story__foto{position:relative;aspect-ratio:4/5;}
+/* Se alinea arriba para dejar fuera el logo viejo de la bolsa, al pie de los videos */
+.story__foto img,.story__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;padding:5%;box-sizing:border-box;-webkit-clip-path:url(#kyn-marco-clip);clip-path:url(#kyn-marco-clip);}
+.story__marco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.story__media--duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:30px 0;}
+.story__media--duo .story__foto{aspect-ratio:3/4.25;}
+.story__media--duo .story__foto:first-child{transform:translateY(-30px);}
+.story__media--duo .story__foto:last-child{transform:translateY(30px);}
+.story__body .h-display{margin:14px 0 20px;line-height:1;}
+.story__body .h-display .spark{display:block;line-height:.95;}
 .story__text{color:var(--ink-700);font-size:17px;line-height:1.6;}
 .story__text p{margin:0 0 14px;}
 .story__pillars{list-style:none;padding:0;margin:28px 0;display:grid;gap:18px;}
@@ -342,6 +349,12 @@ p{margin:0;}
 .story__pillars strong{display:block;font-weight:600;color:var(--ink-900);font-size:15px;margin-bottom:2px;}
 .story__pillars span{display:block;color:var(--ink-700);font-size:14px;line-height:1.5;}
 .story .kyn-btn{margin-top:12px;}
+.story--dark .h-display{color:#fff;}
+.story--dark .spark{color:var(--periwinkle-300);}
+.story--dark .story__text,.story--dark .story__pillars span{color:var(--periwinkle-100);}
+.story--dark .story__pillars strong{color:#fff;}
+.story--dark .story__pillars svg{color:var(--periwinkle-300);}
+.story--dark .eyebrow{color:var(--periwinkle-200);}
 
 /* ============================================================
    VIDEO SPOTLIGHT
@@ -405,7 +418,10 @@ p{margin:0;}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 
 @media(max-width:760px){
-  .story__grid{grid-template-columns:1fr;gap:32px;}
+  .story__grid{grid-template-columns:minmax(0,1fr);gap:32px;}
+  .story__media--duo{gap:10px;padding:16px 0;}
+  .story__media--duo .story__foto:first-child{transform:translateY(-16px);}
+  .story__media--duo .story__foto:last-child{transform:translateY(16px);}
   .story__grid--reverse{direction:ltr;}
   .reviews__grid{grid-template-columns:1fr;}
   .color-story__grid{grid-template-columns:repeat(2,1fr);gap:14px;}
