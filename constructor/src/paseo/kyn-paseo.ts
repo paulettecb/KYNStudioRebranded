@@ -77,14 +77,7 @@ function montar(raiz: HTMLElement) {
         hoja.hidden = panel !== undefined ? !hoja.hidden : true;
         raiz.querySelector('[data-panel]')!.setAttribute('aria-expanded', String(!hoja.hidden));
       }
-      if (abrir !== undefined) {
-        // se apaga un momento y vuelve ya cambiada
-        marco.classList.add('paseo--cambia');
-        setTimeout(() => {
-          btn.querySelector('span')!.textContent = a.alternarAsa() ? 'Cerrar asa' : 'Abrir asa';
-          setTimeout(() => marco.classList.remove('paseo--cambia'), 120);
-        }, 220);
-      }
+      if (abrir !== undefined) btn.querySelector('span')!.textContent = a.alternarAsa() ? 'Cerrar asa' : 'Abrir asa';
       if (asa || tira) {
         if (asa) colores.corta = asa;
         if (tira) colores.larga = tira;

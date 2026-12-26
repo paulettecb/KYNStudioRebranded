@@ -457,8 +457,13 @@ export async function montarCrossbody(
     gCorrea.visible = puesto;
     const reloj = quieto ? 0 : ahora / 1000;
     if (correa) moverPerro(reloj);
-    // cerrada, su puño agarra el asa
-    if (correa) pegado?.agarrar(ladoPerro, asaAbierta ? 0 : 1);
+    const asaMeta = asaAbierta ? 1 : 0;
+    if (verAsa && asaVa !== asaMeta) {
+      asaVa = asaMeta > asaVa ? Math.min(1, asaVa + dt / VIAJE) : Math.max(0, asaVa - dt / VIAJE);
+      verAsa(asaVa);
+    }
+    // cerrada, su puño agarra el asa; la suelta en cuanto sale de la mano
+    if (correa) pegado?.agarrar(ladoPerro, 1 - suave(Math.min(1, asaVa / 0.35)));
     const sigue = puesto ? pegado : null;
     const ve = quieto ? 1 : aRatos(reloj, 9.1, 4.2, 0.55);
     pegado?.mirar(correa ? { lado: -0.45 * ve, abajo: 0.2 * ve } : null);
@@ -910,7 +915,12 @@ export async function montarCrossbody(
   }
   // el asa: abierta y enganchada a la crossbody, o cerrada en su mano
   let asaAbierta = true;
-  let verAsa: (() => void) | null = null;
+  // al abrir o cerrar, la correa viaja de su mano al anillo D (0 cerrada, 1
+  // enganchada); ni la cámara ni su brazo se mueven
+  const CUADROS = 40;
+  const VIAJE = 1.3; // segundos
+  let asaVa = 1;
+  let verAsa: ((va: number) => void) | null = null;
   // dónde poner el botón: sobre el gancho (abierta) o sobre su mano (cerrada)
   const enAnillo = new THREE.Vector3();
   const enMano = new THREE.Vector3();
@@ -1194,7 +1204,7 @@ export async function montarCrossbody(
       const nombre = nombreEnTira(new THREE.CatmullRomCurve3(larga, false, 'centripetal'));
       const marco = new THREE.Box3();
       for (const m of nombre) marco.expandByObject(m);
-      nombres.set(e, marco.getCenter(new THREE.Vector3()));
+      nombres.set(e, { en: marco.getCenter(new THREE.Vector3()), de: deNombre.clone() });
       piezas.push(...nombre);
       for (const d of [15, -15]) piezas.push(tornilloCorrea(union.clone().addScaledVector(sube, d), caraU, 2.6));
       for (const t of punta.tornillos) piezas.push(tornilloCorrea(t, fin.z));
@@ -1238,20 +1248,21 @@ export async function montarCrossbody(
     };
 
     const fotos = new Map<number, THREE.Object3D[]>();
-    const nombres = new Map<number, THREE.Vector3>();
+    const nombres = new Map<number, { en: THREE.Vector3; de: THREE.Vector3 }>();
     let puestas: THREE.Object3D[] = [];
-    verAsa = () => {
-      const e = asaAbierta ? 1 : 0;
+    verAsa = (va: number) => {
+      const e = suave(Math.round(va * CUADROS) / CUADROS);
       if (!fotos.has(e)) fotos.set(e, foto(e));
       const nuevas = fotos.get(e)!;
       if (nuevas === puestas) return;
       if (puestas.length) gCorrea.remove(...puestas);
       gCorrea.add(...(puestas = nuevas));
-      enNombre.copy(nombres.get(e)!);
+      enNombre.copy(nombres.get(e)!.en);
+      deNombre.copy(nombres.get(e)!.de);
     };
     enAnillo.copy(agarre);
     enMano.copy(hueco);
-    verAsa();
+    verAsa(asaVa);
     gCorrea.add(sombra(lugar.x, lugar.z, 520, 330));
     if (mPerro) gCorrea.add(sombra(mPerro.position.x, mPerro.position.z, 480, 520));
   }
@@ -1282,8 +1293,8 @@ export async function montarCrossbody(
     // en fracciones del lienzo; `lado` = hacia dónde queda Kenna
     puntoAsa: () => {
       if (!correa || paso !== PUESTO) return null;
-      // enganchada, el gancho se mueve con el anillo D
-      const v = asaAbierta ? enAnillo.clone().add(corrido) : enMano.clone();
+      // va con el gancho: enganchada se mueve con el anillo D
+      const v = enMano.clone().lerp(enAnillo.clone().add(corrido), suave(asaVa));
       v.project(camera);
       return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, lado: ladoPerro };
     },
@@ -1301,7 +1312,6 @@ export async function montarCrossbody(
     // devuelve si quedó abierta
     alternarAsa: () => {
       asaAbierta = !asaAbierta;
-      verAsa?.();
       return asaAbierta;
     },
     ponerCorrea: async (colores: { corta: string; larga: string } | null) => {

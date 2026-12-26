@@ -83,9 +83,6 @@
   .paseo--lista .paseo__marco canvas {
     opacity: 1;
   }
-  .paseo--lista .paseo__marco.paseo--cambia canvas {
-    opacity: 0;
-  }
   /* el corazón va sobre la mano o el gancho; la etiqueta, del lado de Kenna */
   .paseo button.paseo__asa {
     position: absolute;
@@ -177,8 +174,7 @@
     background: var(--periwinkle-900);
     color: var(--paper);
   }
-  .paseo--sincorazon .paseo__asa,
-  .paseo--cambia .paseo__asa {
+  .paseo--sincorazon .paseo__asa {
     visibility: hidden;
   }
   @keyframes paseo-late {
