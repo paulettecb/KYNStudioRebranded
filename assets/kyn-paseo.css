@@ -329,3 +329,35 @@
 .paseo__marco:has(.paseo__panel:not([hidden])) .paseo__asa {
   visibility: hidden;
 }
+/* en celular: el título, la escena y después lo demás */
+@media (max-width: 900px) {
+  .hero--paseo .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 28px;
+  }
+  .hero--paseo .hero__inner > div:first-child {
+    display: contents;
+  }
+  .hero--paseo .hero__title {
+    order: -2;
+    margin-top: 0;
+  }
+  .hero--paseo .hero__stage--paseo {
+    order: -1;
+    margin: 20px 0 28px;
+  }
+  .hero--paseo .paseo {
+    margin: 0 auto;
+  }
+  .hero--paseo .eyebrow {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 749px) {
+  .hero--paseo .paseo__marco {
+    height: min(62svh, 460px);
+  }
+}

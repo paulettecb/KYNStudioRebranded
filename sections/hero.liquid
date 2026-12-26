@@ -13,7 +13,7 @@
 {%- capture cta2_label_font -%}{% render 'font-stack', key: section.settings.cta2_label_font %}{%- endcapture -%}
 {%- capture caption_font -%}{% render 'font-stack', key: section.settings.caption_font %}{%- endcapture -%}
 
-<section class="hero" id="hero-{{ section.id }}">
+<section class="hero{% if section.settings.paseo_3d %} hero--paseo{% endif %}" id="hero-{{ section.id }}">
   <div class="hero__inner">
     <div>
       {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
