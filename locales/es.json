@@ -111,7 +111,15 @@
     },
     "sets": {
       "loose": "Sueltas",
-      "save": "Ahorra {{ percent }}%"
+      "save": "Ahorra {{ percent }}%",
+      "step": "Paso [n] de [t]",
+      "next": "Agregar y seguir: [p]",
+      "last": "Agregar y ver mi set",
+      "skip": "Seguir: [p]",
+      "view_cart": "Ver mi set",
+      "already": "Esta pieza ya está en tu carrito.",
+      "exit": "Salir del set",
+      "error": "No se pudo agregar. Revisa tu conexión e inténtalo otra vez."
     }
   },
   "cart": {

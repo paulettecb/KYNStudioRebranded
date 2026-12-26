@@ -1,0 +1,23 @@
+{%- comment -%}
+  Barra "Paso 1 de 3" al armar un set. Oculta hasta que kyn-set.js detecta ?paso=N.
+  Acepta: form_id {String}
+{%- endcomment -%}
+<div class="pdp-set" data-kyn-set-bar hidden
+  data-form="{{ form_id }}"
+  data-add="{{ routes.cart_add_url }}.js"
+  data-cart="{{ routes.cart_url }}"
+  data-text-step="{{ 'products.sets.step' | t | escape }}"
+  data-text-next="{{ 'products.sets.next' | t | escape }}"
+  data-text-last="{{ 'products.sets.last' | t | escape }}"
+  data-text-skip="{{ 'products.sets.skip' | t | escape }}"
+  data-text-cart="{{ 'products.sets.view_cart' | t | escape }}"
+  data-text-error="{{ 'products.sets.error' | t | escape }}">
+  <div class="pdp-set__top">
+    <span class="pdp-set__name" data-set-name></span>
+    <span class="pdp-set__step" data-set-step></span>
+  </div>
+  <ol class="pdp-set__pieces" data-set-pieces></ol>
+  <p class="pdp-set__already" data-set-already hidden>{{ 'products.sets.already' | t }}</p>
+  <button type="button" class="pdp-set__exit" data-set-exit>{{ 'products.sets.exit' | t }}</button>
+</div>
+<script src="{{ 'kyn-set.js' | asset_url }}" defer></script>

@@ -90,6 +90,8 @@
   ═══════════════════════════════════════════ -->
   <div class="pdp-info">
 
+    {%- unless product.gift_card? -%}{% render 'pdp-set', form_id: form_id %}{%- endunless -%}
+
     <!-- Breadcrumb -->
     <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">{{ 'products.general.breadcrumb_home' | t }}</a>

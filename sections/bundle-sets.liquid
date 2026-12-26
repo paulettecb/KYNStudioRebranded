@@ -55,7 +55,6 @@
           assign set_price = total | times: keep | divided_by: 100
           assign first_handle = uniq | first
           assign first_product = all_products[first_handle]
-          assign cta_url = block.settings.cta_link | default: first_product.url
         -%}
         {%- if pieces > 0 -%}
           <article class="set-card" {{ block.shopify_attributes }}>
@@ -93,7 +92,13 @@
                   <span class="kyn-badge kyn-badge--pop">{{ 'products.sets.save' | t: percent: discount }}</span>
                 {%- endif -%}
               </div>
-              {%- if section.settings.cta_label != blank -%}<a class="kyn-btn kyn-btn--primary kyn-btn--md set-card__cta" href="{{ cta_url }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+              {%- if section.settings.cta_label != blank -%}
+                {%- comment -%} Se arma de la ultima pieza a la primera: la crossbody abre el recorrido {%- endcomment -%}
+                {%- assign left = pieces -%}
+                {%- capture set_json -%}{"name":{{ block.settings.name | json }},"pieces":[{%- for i in (1..4) reversed -%}{%- assign key = 'product_' | append: i -%}{%- assign prod = block.settings[key] -%}{%- if prod != blank -%}{%- assign piece_title = prod.title | split: ' - ' | first -%}{"handle":{{ prod.handle | json }},"url":{{ prod.url | json }},"title":{{ piece_title | json }} }{%- assign left = left | minus: 1 -%}{%- if left > 0 -%},{%- endif -%}{%- endif -%}{%- endfor -%}]}{%- endcapture -%}
+                {%- assign last_handle = uniq | last -%}
+                <a class="kyn-btn kyn-btn--primary kyn-btn--md set-card__cta" href="{{ block.settings.cta_link | default: all_products[last_handle].url }}"{% if block.settings.cta_link == blank %} data-kyn-set-start="{{ set_json | escape }}"{% endif %}>{{ section.settings.cta_label }}<span class="visually-hidden">: {{ block.settings.name }}</span></a>
+              {%- endif -%}
             </div>
           </article>
         {%- endif -%}
@@ -101,6 +106,8 @@
     </div>
   </div>
 </section>
+
+<script src="{{ 'kyn-set.js' | asset_url }}" defer></script>
 
 <style>
   #bundle-sets-{{ section.id }} .eyebrow{ font-family: {{ eyebrow_font }}; font-size: {{ section.settings.eyebrow_size }}px; }
@@ -178,7 +185,7 @@
         { "type": "product", "id": "product_2", "label": "Pieza 2" },
         { "type": "product", "id": "product_3", "label": "Pieza 3" },
         { "type": "product", "id": "product_4", "label": "Pieza 4", "info": "Repite un producto para \"3 × correa\"." },
-        { "type": "url", "id": "cta_link", "label": "Enlace del botón", "info": "Si se deja vacío, abre la primera pieza." }
+        { "type": "url", "id": "cta_link", "label": "Enlace del botón", "info": "Si se deja vacío, el botón arma el set pieza por pieza y termina en el carrito." }
       ]
     }
   ],

@@ -111,7 +111,15 @@
     },
     "sets": {
       "loose": "Separately",
-      "save": "Save {{ percent }}%"
+      "save": "Save {{ percent }}%",
+      "step": "Step [n] of [t]",
+      "next": "Add and continue: [p]",
+      "last": "Add and see my set",
+      "skip": "Continue: [p]",
+      "view_cart": "See my set",
+      "already": "This piece is already in your cart.",
+      "exit": "Leave the set",
+      "error": "Could not add it. Check your connection and try again."
     }
   },
   "cart": {
