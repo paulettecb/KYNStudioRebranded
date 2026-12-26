@@ -9,12 +9,6 @@
  */
 {
   "sections": {
-    "paseo": {
-      "type": "paseo-3d",
-      "settings": {
-        "title": "Arma tu paseo"
-      }
-    },
     "hero": {
       "type": "hero",
       "blocks": {
@@ -79,6 +73,7 @@
         "cta2_label_font": "sans",
         "cta2_label_size": 16,
         "image": "shopify://shop_images/collarkynfondo.png",
+        "paseo_3d": true,
         "image_caption": "",
         "placeholder_label": "",
         "caption_font": "display",
@@ -376,7 +371,6 @@
   },
   "order": [
     "hero",
-    "paseo",
     "trust",
     "featured",
     "sets",

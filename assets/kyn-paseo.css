@@ -1,17 +1,13 @@
-/* Arma tu paseo (3D). Sale de kyn-catalogo/src/pages/crossbody.astro */
-  .paseo {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 32px 16px;
-    text-align: center;
-  }
-  .paseo__titulo {
-    font-family: var(--font-display);
-    font-weight: 500;
-    text-transform: uppercase;
-    margin: 0 0 16px;
-  }
-  .paseo__estado {
+/* La escena del paseo en el hero. Sale de kyn-catalogo/src/pages/crossbody.astro */
+.hero__stage--paseo {
+  height: auto;
+}
+.paseo {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+.paseo__estado {
     position: absolute;
     inset: auto 0 45% 0;
     margin: 0 auto;
@@ -26,10 +22,16 @@
     display: none;
   }
   .paseo__marco {
-    position: relative;
-    height: min(70svh, 620px);
-    border-radius: 16px;
+  position: relative;
+  height: min(80svh, 580px);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgb(47 54 88 / 0.2));
+}
+@media (max-width: 749px) {
+  .paseo__marco {
+    height: 460px;
   }
+}
   /* la escena del parque: la ancha en compu, la alta en celular */
   .paseo__marco {
     isolation: isolate;
@@ -221,88 +223,88 @@
       animation: none;
     }
   }
-  .paseo__panel {
-    margin-top: 12px;
-    padding: 10px;
-    border-radius: 24px;
-    background: var(--oat, #f3eee4);
-    color: var(--periwinkle-900);
-    box-shadow: 0 8px 24px rgb(47 54 88 / 0.09);
+.paseo .paseo__abre {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 7px 14px;
+  border: 1.5px solid var(--periwinkle-300);
+  background: var(--paper);
+  color: var(--periwinkle-900);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgb(47 54 88 / 0.22);
+}
+.paseo .paseo__abre[aria-expanded='true'] {
+  border-color: var(--periwinkle-900);
+  background: var(--periwinkle-900);
+  color: var(--paper);
+}
+/* se abre sobre el cielo, para que se sigan viendo las correas */
+.paseo__panel {
+  position: absolute;
+  top: 52px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 8px;
+  border-radius: 20px;
+  background: rgb(243 238 228 / 0.94);
+  color: var(--periwinkle-900);
+  box-shadow: 0 8px 24px rgb(47 54 88 / 0.18);
+}
+.paseo__panel[hidden] {
+  display: none;
+}
+.paseo__hoja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 14px;
+}
+.paseo__hoja + .paseo__hoja {
+  margin-top: 8px;
+}
+.paseo__tira {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paseo__tira span {
+  width: 76px;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.paseo button.paseo__bola {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #fff;
+  background: var(--c);
+  box-shadow: 0 2px 8px rgb(47 54 88 / 0.2);
+}
+.paseo button.paseo__bola[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--periwinkle-700);
+}
+.paseo button.paseo__uso {
+  padding: 5px 14px;
+  border: 1.5px solid var(--periwinkle-300);
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.paseo button.paseo__uso[aria-pressed='true'] {
+  border-color: var(--periwinkle-700);
+  background: var(--periwinkle-700);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .paseo__marco canvas {
+    transition: none;
   }
-  .paseo__tabs {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-  }
-  .paseo .paseo__tabs button {
-    padding: 9px 12px;
-    border: 0;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-  .paseo .paseo__tabs button[aria-selected='true'] {
-    background: var(--periwinkle-700);
-    color: #fff;
-  }
-  .paseo__hoja {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px 14px;
-    min-height: 130px;
-    padding-top: 8px;
-  }
-  .paseo__tira {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .paseo__tira span {
-    width: 80px;
-    text-align: right;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .paseo button.paseo__bola {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 3px solid #fff;
-    background: var(--c);
-    box-shadow: 0 2px 8px rgb(47 54 88 / 0.2);
-  }
-  .paseo button.paseo__bola[aria-pressed='true'] {
-    box-shadow: 0 0 0 3px var(--periwinkle-700);
-  }
-  .paseo button.paseo__uso {
-    flex-direction: column;
-    gap: 2px;
-    min-width: 120px;
-    border: 1.5px solid var(--periwinkle-300);
-    border-radius: 999px;
-    background: var(--paper);
-    font-weight: 600;
-  }
-  .paseo button.paseo__uso[aria-pressed='true'] {
-    border-color: var(--periwinkle-700);
-    background: var(--periwinkle-700);
-    color: #fff;
-  }
-  .paseo__panel button {
-    transition: transform 0.15s cubic-bezier(0.3, 1.8, 0.5, 1);
-  }
-  .paseo__panel button:hover {
-    transform: translateY(-3px) scale(1.06);
-  }
-  .paseo__panel button:active {
-    transform: scale(0.92);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .paseo__panel button,
-    .paseo__marco canvas {
-      transition: none;
-    }
-  }
-
-
+}

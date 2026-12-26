@@ -64,16 +64,18 @@ function montar(raiz: HTMLElement) {
     raiz.addEventListener('click', (ev) => {
       const btn = (ev.target as HTMLElement).closest('button');
       if (!btn) return;
-      const { zoom, hex, asa, tira, usar, tab, abrir } = btn.dataset;
+      const { zoom, hex, asa, tira, usar, panel, abrir } = btn.dataset;
       if (zoom !== undefined) {
         a.acercar((zoom || null) as Parameters<typeof a.acercar>[0]);
         marcar(btn.parentElement!.children, btn);
         marco.classList.toggle('paseo__marco--cerca', !!zoom);
         marco.classList.toggle('paseo--sincorazon', zoom === 'nombre' || zoom === 'collar');
       }
-      if (tab) {
-        raiz.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-        raiz.querySelectorAll<HTMLElement>('[data-hoja]').forEach((h) => (h.hidden = h.dataset.hoja !== tab));
+      // el botón de colores abre y cierra; acercarse lo cierra
+      if (panel !== undefined || zoom !== undefined) {
+        const hoja = raiz.querySelector<HTMLElement>('.paseo__panel')!;
+        hoja.hidden = panel !== undefined ? !hoja.hidden : true;
+        raiz.querySelector('[data-panel]')!.setAttribute('aria-expanded', String(!hoja.hidden));
       }
       if (abrir !== undefined) {
         // se apaga un momento y vuelve ya cambiada
@@ -112,7 +114,9 @@ function preparar(raiz: HTMLElement) {
       if (!e.isIntersecting || raiz.dataset.montado) return;
       raiz.dataset.montado = '1';
       ojo.disconnect();
-      montar(raiz);
+      // primero que termine de pintar la página: la escena pesa
+      if (document.readyState === 'complete') montar(raiz);
+      else window.addEventListener('load', () => montar(raiz), { once: true });
     },
     { rootMargin: '300px' },
   );

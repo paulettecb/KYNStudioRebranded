@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Tercer paquete: la escena del paseo (sections/paseo-3d.liquid).
+// Tercer paquete: la escena del paseo (snippets/paseo-3d.liquid).
 export default defineConfig({
   build: {
     outDir: resolve(__dirname, '../assets'),
