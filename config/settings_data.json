@@ -28,8 +28,6 @@
         "disabled": false,
         "settings": {
           "button_color": "#5562A4",
-          "secondary_color": "#FFFFFF",
-          "ternary_color": "#6A6A6A",
           "button_icon": "chat_bubble",
           "button_text": "chat_with_us",
           "button_horizontal_position": "bottom_right",
