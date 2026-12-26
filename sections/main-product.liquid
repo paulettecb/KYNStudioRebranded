@@ -20,10 +20,20 @@
 
     <!-- Thumbnails -->
     <div class="pdp-thumbs" id="pdp-thumbs-{{ section.id }}">
-      {%- for media in product.media limit: 8 -%}
+      {%- comment -%} Las fotos por color solo salen al escoger acabado, no en las miniaturas {%- endcomment -%}
+      {%- assign fotos_color = "" -%}
+      {%- if product.options contains "Primary Finish" or product.handle contains "long-leash" -%}
+        {%- capture fotos_color -%}{%- for v in product.variants -%}|{{ v.featured_media.id }}|{%- endfor -%}{%- endcapture -%}
+      {%- endif -%}
+      {%- assign mostradas = 0 -%}
+      {%- for media in product.media -%}
+        {%- assign media_key = media.id | prepend: "|" | append: "|" -%}
+        {%- if fotos_color contains media_key -%}{%- continue -%}{%- endif -%}
+        {%- if mostradas == 8 -%}{%- break -%}{%- endif -%}
+        {%- assign mostradas = mostradas | plus: 1 -%}
         {%- assign thumb_alt = media.alt | default: product.title -%}
         <button
-          class="pdp-thumb{% if forloop.first %} active{% endif %}"
+          class="pdp-thumb{% if media.id == product.featured_media.id %} active{% endif %}"
           data-index="{{ forloop.index0 }}"
           data-media-id="{{ media.id }}"
           data-src="{{ media | image_url: width: 900 }}"
@@ -63,12 +73,12 @@
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag: 'pdp-main-img__placeholder' }}
         {%- endif -%}
+        {% render 'pdp-marco' %}
         {%- if is_new -%}
           <span class="pdp-img-badge" aria-hidden="true">new ♥</span>
         {%- endif -%}
       </div>
       {% render 'pdp-3d', product: product, section: section %}
-      {% render 'pdp-3d-crossbody', product: product, section: section %}
     </div>
 
   </div><!-- /.pdp-gallery -->

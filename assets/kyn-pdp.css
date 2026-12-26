@@ -715,7 +715,6 @@ textarea.kyn-input { resize: vertical; min-height: 60px; }
 .pdp-3d-tools { display: grid; gap: 14px; margin-top: 14px; }
 .pdp-3d-tools[hidden] { display: none; }
 .pdp-3d-tools__group { display: grid; gap: 8px; }
-.pdp-3d-tools__group[hidden] { display: none; }
 .pdp-3d-tools__label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-700); }
 .pdp-3d-tools__pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pdp-3d-pill {
@@ -811,3 +810,9 @@ textarea.kyn-input { resize: vertical; min-height: 60px; }
   .pdp-title { font-size: 40px; }
   .pdp-trust { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
+
+/* ── Marco "Trazo suelto" de la foto principal (snippets/pdp-marco.liquid) ── */
+.pdp-main-img { aspect-ratio: 4 / 5; overflow: visible; border-radius: 0; background: none; }
+.pdp-main-img img { box-sizing: border-box; padding: 5%; background: var(--periwinkle-50); -webkit-clip-path: url(#kyn-marco-clip); clip-path: url(#kyn-marco-clip); }
+.pdp-marco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pdp-gallery.is-3d .pdp-marco { display: none; }
