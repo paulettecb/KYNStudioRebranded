@@ -367,6 +367,42 @@
         "fineprint_font": "sans",
         "fineprint_size": 13
       }
+    },
+    "comunidad": {
+      "type": "comunidad",
+      "blocks": {
+        "foto-1": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-border-collie-acostada.jpg"
+          }
+        },
+        "foto-2": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-tres-perros-espalda.jpg"
+          }
+        },
+        "foto-3": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-pirineos.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "foto-1",
+        "foto-2",
+        "foto-3"
+      ],
+      "settings": {
+        "eyebrow": "@kynstudiomx",
+        "title": "Acompáñanos en el paseo.",
+        "spark_word": "paseo",
+        "lead": "Kenna, los perros que ya caminan con KYN y cómo hacemos cada pieza a mano.",
+        "instagram": "https://www.instagram.com/kynstudiomx",
+        "tiktok": "https://www.tiktok.com/@kynstudiomx"
+      }
     }
   },
   "order": [
@@ -378,6 +414,7 @@
     "story",
     "reviews",
     "video-spotlight",
+    "comunidad",
     "newsletter"
   ]
 }

@@ -170,7 +170,7 @@ p{margin:0;}
 .site-header__row{display:flex;align-items:center;justify-content:space-between;padding:18px 56px;}
 .site-header__logo{height:30px;width:auto;max-width:200px;object-fit:contain;}
 .site-header__nav{min-width:0;}
-.site-header__menu{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500;color:var(--periwinkle-900);white-space:nowrap;}
+.site-header__menu{display:flex;gap:clamp(22px,2vw,34px);list-style:none;margin:0;padding:0;font-size:14px;font-weight:500;color:var(--periwinkle-900);white-space:nowrap;}
 .site-header__menu a:hover{color:var(--periwinkle-600);}
 .site-header__right{display:flex;gap:8px;align-items:center;}
 .site-header__burger{display:none;}
@@ -234,7 +234,7 @@ p{margin:0;}
 .site-footer__bottom a:hover{color:#fff;}
 
 /* ---------- Responsive (basic) ---------- */
-@media (max-width:1100px){
+@media (max-width:1280px){
   .site-header__row{padding:14px 24px;position:relative;}
   .site-header__burger{display:inline-flex;}
   .site-header__menu{
@@ -366,6 +366,28 @@ p{margin:0;}
 .review-card__author img{width:40px;height:40px;border-radius:50%;object-fit:cover;}
 .review-card__author strong{display:block;font-weight:600;font-size:14px;color:var(--ink-900);}
 .review-card__author span{display:block;font-family:var(--font-accent);font-size:16px;color:var(--periwinkle-600);}
+
+/* ============================================================
+   COMUNIDAD Y REDES
+   ============================================================ */
+.comunidad__inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;}
+.comunidad__handle{text-transform:none;letter-spacing:.02em;font-size:15px;}
+.comunidad h2{font-weight:800;font-size:48px;letter-spacing:var(--tracking-tight);line-height:1.05;margin:10px 0 16px;color:var(--ink-900);}
+.comunidad__lead{font-size:17px;line-height:1.55;color:var(--ink-700);margin:0 0 26px;max-width:42ch;}
+.comunidad__btns{display:flex;flex-wrap:wrap;gap:10px;}
+.comunidad__btn{background:var(--periwinkle-700);color:#fff;}
+.comunidad__btn:hover{background:var(--periwinkle-800);}
+.comunidad__fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center;}
+.comunidad__foto{position:relative;aspect-ratio:4/5;}
+.comunidad__foto:nth-child(2){transform:translateY(-22px);}
+.comunidad__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:5%;box-sizing:border-box;-webkit-clip-path:url(#kyn-marco-clip);clip-path:url(#kyn-marco-clip);}
+.comunidad__marco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+@media (max-width:900px){
+  .comunidad__inner{grid-template-columns:1fr;gap:44px;}
+  .comunidad h2{font-size:36px;}
+  .comunidad__fotos{gap:8px;}
+  .comunidad__foto:nth-child(2){transform:translateY(-12px);}
+}
 
 /* ============================================================
    NEWSLETTER
