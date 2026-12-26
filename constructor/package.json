@@ -7,6 +7,7 @@
   "scripts": {
     "build": "vite build",
     "build:crossbody": "vite build -c vite.crossbody.config.ts",
+    "build:paseo": "vite build -c vite.paseo.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

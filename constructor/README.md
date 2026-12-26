@@ -84,3 +84,13 @@ npm run build:crossbody
 
 El recorrido sobre el personaje está precalculado (`crossbody-vueltas.json`); si
 cambia el personaje hay que recalcularlo en kyn-catalogo.
+
+## Arma tu paseo (`assets/kyn-paseo.js`)
+
+La escena del hero del home: `snippets/paseo-3d.liquid` + `assets/kyn-paseo.css`. El
+motor vive en `kyn-catalogo/src/lib/` y se copia a `src/paseo/`:
+
+```bash
+sh copiar-paseo.sh /ruta/a/kyn-catalogo
+npm run build:paseo
+```

@@ -1,0 +1,332 @@
+/* La escena del paseo en el hero. Sale de kyn-catalogo/src/pages/crossbody.astro */
+.hero__stage--paseo {
+  height: auto;
+}
+.paseo {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+.paseo__estado {
+    position: absolute;
+    inset: auto 0 45% 0;
+    margin: 0 auto;
+    width: max-content;
+    max-width: 90%;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--periwinkle-900);
+  }
+  .paseo__estado[hidden] {
+    display: none;
+  }
+  .paseo__marco {
+  position: relative;
+  height: min(80svh, 580px);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgb(47 54 88 / 0.2));
+}
+@media (max-width: 749px) {
+  .paseo__marco {
+    height: 460px;
+  }
+}
+  /* la escena del parque: la ancha en compu, la alta en celular */
+  .paseo__marco {
+    isolation: isolate;
+    overflow: hidden;
+  }
+  /* el fondo va aparte para poder desenfocarlo de cerca */
+  .paseo__marco::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+    transition:
+      transform 0.6s,
+      filter 0.6s;
+  }
+  .paseo__marco--cerca::before {
+    transform: scale(1.12);
+    filter: blur(5px);
+  }
+  .paseo canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .paseo button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .paseo__hoja[hidden] {
+    display: none;
+  }
+  /* la escena no se enseña hasta que está toda puesta */
+  .paseo__marco canvas {
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .paseo--lista .paseo__marco canvas {
+    opacity: 1;
+  }
+  .paseo__lupa {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+  .paseo__lupa[hidden] {
+    display: none;
+  }
+  .paseo .paseo__lupa button {
+    padding: 7px 13px;
+    border: 1.5px solid var(--periwinkle-300);
+    background: var(--paper);
+    color: var(--periwinkle-900);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgb(47 54 88 / 0.22);
+  }
+  .paseo .paseo__lupa button[aria-pressed='true'] {
+    border-width: 1.5px;
+    border-color: var(--periwinkle-900);
+    background: var(--periwinkle-900);
+    color: var(--paper);
+  }
+  .paseo--sincorazon .paseo__asa {
+    visibility: hidden;
+  }
+  @keyframes paseo-late {
+    0%,
+    40%,
+    100% {
+      transform: scale(1);
+    }
+    20% {
+      transform: scale(1.18);
+    }
+  }
+.paseo .paseo__abre {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 7px 14px;
+  border: 1.5px solid var(--periwinkle-300);
+  background: var(--paper);
+  color: var(--periwinkle-900);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgb(47 54 88 / 0.22);
+}
+.paseo .paseo__abre[aria-expanded='true'] {
+  border-color: var(--periwinkle-900);
+  background: var(--periwinkle-900);
+  color: var(--paper);
+}
+/* se abre sobre el cielo, para que se sigan viendo las correas */
+.paseo__panel {
+  position: absolute;
+  top: 52px;
+  left: 10px;
+  z-index: 3;
+  width: max-content;
+  padding: 10px 14px 12px;
+  border-radius: 20px;
+  background: rgb(243 238 228 / 0.96);
+  color: var(--periwinkle-900);
+  box-shadow: 0 8px 24px rgb(47 54 88 / 0.18);
+}
+.paseo__panel[hidden] {
+  display: none;
+}
+.paseo__cabeza {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.paseo__hoja {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.paseo__hoja:first-child {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.paseo__hoja:first-child .paseo__cabeza {
+  flex-basis: auto;
+}
+.paseo__hoja--uso {
+  width: 0;
+  min-width: 100%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--periwinkle-300);
+}
+.paseo__tira {
+  display: grid;
+  grid-template-columns: 74px repeat(4, 28px);
+  align-items: center;
+  gap: 10px;
+}
+.paseo__tira span {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.paseo button.paseo__bola {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #fff;
+  background: var(--c);
+  box-shadow: 0 2px 8px rgb(47 54 88 / 0.2);
+}
+.paseo button.paseo__bola[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--periwinkle-700);
+}
+.paseo button.paseo__uso {
+  padding: 5px 14px;
+  border: 1.5px solid var(--periwinkle-300);
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.paseo button.paseo__uso[aria-pressed='true'] {
+  border-color: var(--periwinkle-700);
+  background: var(--periwinkle-700);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .paseo__marco canvas {
+    transition: none;
+  }
+}
+.paseo__marco:has(.paseo__panel:not([hidden])) .paseo__asa {
+  visibility: hidden;
+}
+/* en celular: el título, la escena y después lo demás */
+@media (max-width: 900px) {
+  .hero--paseo .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 28px;
+  }
+  .hero--paseo .hero__inner > div:first-child {
+    display: contents;
+  }
+  .hero--paseo .hero__title {
+    order: -2;
+    margin-top: 0;
+  }
+  .hero--paseo .hero__stage--paseo {
+    order: -1;
+    margin: 20px 0 28px;
+  }
+  .hero--paseo .paseo {
+    margin: 0 auto;
+  }
+  .hero--paseo .eyebrow {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 749px) {
+  .hero--paseo .paseo__marco {
+    height: min(62svh, 460px);
+  }
+}
+
+  /* el corazón es un botón: va con su letrero, del lado de Kenna, y late */
+  .paseo button.paseo__asa {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 14px 4px 4px;
+    border: 1.5px solid var(--periwinkle-300);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--periwinkle-900);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow:
+      0 0 0 5px rgb(247 201 222 / 0.6),
+      0 8px 20px rgb(47 54 88 / 0.25);
+    transform: translate(calc(-100% - 14px), -135%);
+    animation: paseo-llama 2.2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .paseo button.paseo__asa--der {
+    transform: translate(14px, -135%);
+  }
+  .paseo button.paseo__asa[hidden] {
+    display: none;
+  }
+  .paseo button.paseo__asa:active {
+    background: var(--periwinkle-50, #eef0fa);
+  }
+  .paseo__asa i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgb(247 201 222 / 0.55);
+  }
+  .paseo__asa svg {
+    width: 17px;
+    height: 20px;
+    fill: var(--pop-magenta-soft);
+    stroke: var(--pop-magenta);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: paseo-late 1.8s ease-in-out infinite;
+  }
+  @keyframes paseo-llama {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.07;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .paseo button.paseo__asa,
+    .paseo__asa svg {
+      animation: none;
+    }
+  }
+

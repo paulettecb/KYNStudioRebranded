@@ -13,7 +13,7 @@
 {%- capture cta2_label_font -%}{% render 'font-stack', key: section.settings.cta2_label_font %}{%- endcapture -%}
 {%- capture caption_font -%}{% render 'font-stack', key: section.settings.caption_font %}{%- endcapture -%}
 
-<section class="hero" id="hero-{{ section.id }}">
+<section class="hero{% if section.settings.paseo_3d %} hero--paseo{% endif %}" id="hero-{{ section.id }}">
   <div class="hero__inner">
     <div>
       {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -36,6 +36,11 @@
       {%- endif -%}
     </div>
 
+    {%- if section.settings.paseo_3d -%}
+    <div class="hero__stage hero__stage--paseo">
+      {%- render 'paseo-3d' -%}
+    </div>
+    {%- else -%}
     <div class="hero__stage">
       <div class="hero__visual">
         <div class="hero__blob1"></div>
@@ -66,6 +71,7 @@
         </div>
       </div>
     </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -184,6 +190,7 @@
     { "type": "range", "id": "cta2_label_size", "label": "Secondary button size", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
 
     { "type": "header", "content": "Image" },
+    { "type": "checkbox", "id": "paseo_3d", "label": "Escena 3D en lugar de la foto", "default": false },
     { "type": "image_picker", "id": "image", "label": "Product image" },
     { "type": "text", "id": "image_caption", "label": "Photo caption", "info": "Small label shown over the photo — with or without an image set. Leave blank to hide." },
     { "type": "text", "id": "placeholder_label", "label": "Placeholder label (when no image)", "info": "Fallback text shown only while no photo and no caption are set." },
