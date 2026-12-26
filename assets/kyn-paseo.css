@@ -308,3 +308,6 @@
     transition: none;
   }
 }
+.paseo__marco:has(.paseo__panel:not([hidden])) .paseo__asa {
+  visibility: hidden;
+}
