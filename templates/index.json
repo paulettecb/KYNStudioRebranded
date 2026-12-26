@@ -170,6 +170,7 @@
           "type": "set",
           "settings": {
             "name": "The Urban Walk System",
+            "image": "shopify://shop_images/kyn-set-walk-system.jpg",
             "tagline": "Correa y crossbody a juego: el paseo de todos los días.",
             "product_1": "the-urban-leash",
             "product_2": "the-urban-crossbody",
@@ -182,6 +183,7 @@
           "type": "set",
           "settings": {
             "name": "The Urban Duo",
+            "image": "shopify://shop_images/kyn-set-duo.jpg",
             "tagline": "Dos correas y una crossbody.",
             "product_1": "the-urban-leash",
             "product_2": "the-urban-leash",
@@ -194,6 +196,7 @@
           "type": "set",
           "settings": {
             "name": "The Urban Pack",
+            "image": "shopify://shop_images/kyn-set-pack.jpg",
             "tagline": "Tres correas y una crossbody.",
             "product_1": "the-urban-leash",
             "product_2": "the-urban-leash",
