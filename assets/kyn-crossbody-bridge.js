@@ -48,7 +48,7 @@
     var api = null;
     var loading = false;
     var finish = cfg.initial;
-    var look = 'rosa';
+    var look = 'liston'; // el único: listón rosa
 
     /* "liston" y "vestido" son otro cuerpo; los demás, el del hoodie con otra textura
        ("lila" es la que ya trae el modelo) */
@@ -108,6 +108,7 @@
       loadEngine(cfg.engine).then(function () {
         return window.KYNCROSS.mount(canvas, {
           color: hex(),
+          cuerpo: 'liston',
           dracoPath: cfg.dracoPath,
           modelUrl: function (file) { return (cfg.models && cfg.models[file]) || file; },
           alCambiar: function (puesto) {
