@@ -79,6 +79,7 @@
         {%- endif -%}
       </div>
       {% render 'pdp-3d', product: product, section: section %}
+      {% render 'pdp-3d-crossbody', product: product, section: section %}
     </div>
 
   </div><!-- /.pdp-gallery -->
@@ -589,7 +590,8 @@
     btn.disabled = state !== 'available';
   }
 
-  function updateVariantUI() {
+  /* conservarPortada: al abrir la pagina se queda la foto de portada; la del color sale al escoger */
+  function updateVariantUI(conservarPortada) {
     var v        = findVariant();
     var priceEl  = document.getElementById('pdp-price-' + S_ID);
     var cmpEl    = document.getElementById('pdp-compare-' + S_ID);
@@ -627,7 +629,7 @@
 
     /* Swap main image + active thumbnail when this variant has its own photo */
     var media = v.featured_media;
-    if (media && media.id) {
+    if (!conservarPortada && media && media.id) {
       var mediaId = String(media.id);
       var newSrc  = MEDIA_SRC[mediaId] || (v.featured_image && v.featured_image.src);
       swapHero(newSrc, MEDIA_SRCSET[mediaId]);
@@ -781,7 +783,7 @@
   }());
 
   /* ── Run on load ── */
-  updateVariantUI();
+  updateVariantUI(window.location.search.indexOf('variant=') === -1);
 
 }());
 </script>

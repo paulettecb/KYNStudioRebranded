@@ -64,15 +64,16 @@
         "lead": "Collar, correa y crossbody que se combinan entre sí — mismo herraje, mismo biothane, para armar el set que tu paseo de hoy pide.",
         "lead_font": "sans",
         "lead_size": 19,
-        "cta1_label": "Arma tu set",
+        "cta1_label": "",
         "cta1_link": "shopify://collections/the-kyn-training-bundle",
         "cta1_label_font": "sans",
         "cta1_label_size": 16,
-        "cta2_label": "Ver el Urban Collar",
+        "cta2_label": "",
         "cta2_link": "shopify://products/the-urban-collar",
         "cta2_label_font": "sans",
         "cta2_label_size": 16,
         "image": "shopify://shop_images/collarkynfondo.png",
+        "paseo_3d": true,
         "image_caption": "",
         "placeholder_label": "",
         "caption_font": "display",
@@ -220,7 +221,7 @@
         "promo_text": "Llévate 2 piezas y ahorra 10%. Con 3 o más, 15%. El descuento se aplica solo en el carrito.",
         "discount_2": 10,
         "discount_3": 15,
-        "cta_label": "Armar este set"
+        "cta_label": ""
       }
     },
     "color-story": {
