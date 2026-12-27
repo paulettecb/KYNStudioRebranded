@@ -390,7 +390,7 @@ p{margin:0;}
 .historia__grid--izq{grid-template-columns:minmax(0,5fr) minmax(0,7fr);}
 .historia__grid--izq .historia__foto{order:-1;}
 .historia__title{font-weight:800;font-size:46px;line-height:1.02;letter-spacing:var(--tracking-tight);color:var(--ink-900);margin:14px 0 22px;text-wrap:balance;}
-.historia__title .spark{display:block;font-size:min(96px,7.4vw);line-height:.95;margin-top:.1em;}
+.historia__title .spark{display:block;font-size:min(96px,7.4vw);line-height:.95;margin-top:.16em;}
 .historia--portada .historia__title{font-size:60px;}
 .historia--portada .historia__title .spark{font-size:min(148px,11vw);}
 .historia__rte{color:var(--ink-700);font-size:18px;line-height:1.6;max-width:54ch;}
@@ -419,7 +419,7 @@ p{margin:0;}
   .historia__grid,.historia__grid--izq{grid-template-columns:minmax(0,1fr);gap:36px;}
   .historia__foto,.historia__grid--izq .historia__foto{order:-1;max-width:320px;}
   .historia__title{font-size:34px;}
-  .historia__title .spark{font-size:min(84px,17vw);}
+  .historia__title .spark{font-size:min(84px,15vw);}
   .historia--portada .historia__title{font-size:42px;}
   .historia--portada .historia__title .spark{font-size:min(110px,21vw);}
   .historia-fotos__tira li{flex:0 0 56vw;max-width:260px;}
