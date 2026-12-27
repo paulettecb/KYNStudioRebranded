@@ -429,8 +429,38 @@ p{margin:0;}
   .historia__title{font-size:34px;}
   .historia__title .spark{font-size:min(84px,15vw);}
   .historia--portada .historia__title{font-size:42px;}
-  .historia--portada .historia__title .spark{font-size:min(110px,21vw);}
+  .historia--portada .historia__title .spark{font-size:min(110px,17.8vw);}
   .historia-fotos__tira li{flex:0 0 56vw;max-width:260px;}
+}
+
+/* ============================================================
+   MATERIAL (Por que BioThane)
+   ============================================================ */
+/* Usado por sections/material-capas.liquid y sections/material-tabla.liquid */
+.capas__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;}
+.capas__dibujo{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;}
+.capas__lista{list-style:none;counter-reset:capa;margin:26px 0 0;padding:0;display:grid;gap:20px;}
+.capas__lista li{counter-increment:capa;position:relative;padding-left:52px;color:var(--periwinkle-100);line-height:1.5;}
+.capas__lista li::before{content:counter(capa);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--periwinkle-800);font-weight:800;display:grid;place-items:center;}
+.capas__lista strong{display:block;color:#fff;font-size:19px;}
+.material__head{text-align:center;}
+.material__tabla{width:100%;border-collapse:collapse;margin-top:34px;table-layout:fixed;}
+.material__tabla th,.material__tabla td{padding:20px 18px;text-align:left;vertical-align:top;color:var(--ink-700);font-size:17px;line-height:1.45;font-weight:400;}
+.material__tabla thead th{font-size:24px;font-weight:800;color:var(--ink-900);}
+.material__tabla tbody tr{border-top:2px solid var(--periwinkle-300);}
+.material__tabla tbody th{font-weight:800;color:var(--ink-900);}
+.material__tabla tr>:nth-child(2){color:var(--periwinkle-800);font-weight:800;}
+.material__nota{margin:22px 0 0;color:var(--ink-700);font-size:15px;text-align:center;}
+.historia-fotos__pie{position:absolute;left:0;right:0;top:100%;padding-top:10px;text-align:center;font-weight:700;color:var(--ink-900);}
+.historia-fotos__tira:has(.historia-fotos__pie){padding-bottom:64px;}
+@media (max-width:900px){
+  .capas__grid{grid-template-columns:minmax(0,1fr);gap:28px;}
+  .material__tabla thead tr,.material__tabla tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;}
+  .material__tabla thead td{display:none;}
+  .material__tabla tbody tr{padding:14px 0 16px;}
+  .material__tabla tbody th{grid-column:1/-1;padding:0 0 6px;font-size:18px;}
+  .material__tabla td{padding:0;font-size:15px;}
+  .material__tabla thead th{padding:0 0 12px;font-size:17px;}
 }
 
 /* ============================================================

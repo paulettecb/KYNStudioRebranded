@@ -19,6 +19,7 @@
           {%- assign foto_alt = block.settings.image.alt | default: section.settings.title -%}
           {{ block.settings.image | image_url: width: 700 | image_tag: widths: '200, 300, 400, 550, 700', sizes: '(max-width: 900px) 56vw, 250px', alt: foto_alt, loading: 'lazy' }}
           {% render 'pdp-marco', class: 'historia__marco' %}
+          {%- if block.settings.pie != blank -%}<span class="historia-fotos__pie">{{ block.settings.pie | escape }}</span>{%- endif -%}
         </li>
       {%- endif -%}
     {%- endfor -%}
@@ -36,7 +37,7 @@
     { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título", "default": "Kenna" },
     { "type": "textarea", "id": "lead", "label": "Texto" }
   ],
-  "blocks": [ { "type": "foto", "name": "Foto", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto", "info": "Vertical 4:5" } ] } ],
+  "blocks": [ { "type": "foto", "name": "Foto", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto", "info": "Vertical 4:5" }, { "type": "text", "id": "pie", "label": "Texto debajo" } ] } ],
   "presets": [ { "name": "Historia, tira de fotos", "blocks": [ { "type": "foto" }, { "type": "foto" }, { "type": "foto" } ] } ]
 }
 {% endschema %}

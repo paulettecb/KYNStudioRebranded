@@ -1,0 +1,228 @@
+{
+  "sections": {
+    "portada": {
+      "type": "historia",
+      "settings": {
+        "portada": true,
+        "tono": "lila",
+        "eyebrow": "Por qué BioThane®",
+        "title": "Hecho para mojarse",
+        "spark_word": "mojarse",
+        "text": "<p>Lluvia, lodo, mar o un charco con mala fama. El BioThane® se enjuaga y sale a la calle otra vez.</p>",
+        "image": "shopify://shop_images/kyn-tres-perros-frente.jpg",
+        "foto_izquierda": false,
+        "cta_label": "Ver el sistema",
+        "cta_link": "/collections/the-kyn-modular-system"
+      }
+    },
+    "capas": {
+      "type": "material-capas",
+      "settings": {
+        "eyebrow": "Cómo está hecho",
+        "title": "Tejido y sellado",
+        "spark_word": "sellado",
+        "text": "<p>La fuerza viene del centro. El recubrimiento la protege por los dos lados.</p>"
+      },
+      "blocks": {
+        "capa-1": {
+          "type": "capa",
+          "settings": {
+            "capa": "Recubrimiento",
+            "texto": "Polímero sellado. El agua se queda afuera."
+          }
+        },
+        "capa-2": {
+          "type": "capa",
+          "settings": {
+            "capa": "Cinta de poliéster",
+            "texto": "Carga la tensión. Resiste 450 kg por pulgada de ancho."
+          }
+        },
+        "capa-3": {
+          "type": "capa",
+          "settings": {
+            "capa": "Recubrimiento",
+            "texto": "La misma protección del otro lado, con acabado mate."
+          }
+        }
+      },
+      "block_order": [
+        "capa-1",
+        "capa-2",
+        "capa-3"
+      ]
+    },
+    "tabla": {
+      "type": "material-tabla",
+      "settings": {
+        "eyebrow": "La comparación",
+        "title": "Tres materiales, un charco",
+        "spark_word": "charco",
+        "col_1": "BioThane®",
+        "col_2": "Cuero",
+        "col_3": "Nylon"
+      },
+      "blocks": {
+        "fila-1": {
+          "type": "fila",
+          "settings": {
+            "fila": "Agua",
+            "valor_1": "No la absorbe",
+            "valor_2": "La absorbe y se endurece al secar",
+            "valor_3": "La absorbe y tarda en secar"
+          }
+        },
+        "fila-2": {
+          "type": "fila",
+          "settings": {
+            "fila": "Olor",
+            "valor_1": "Se va al enjuagar",
+            "valor_2": "Puede guardarlo",
+            "valor_3": "Lo guarda entre las fibras"
+          }
+        },
+        "fila-3": {
+          "type": "fila",
+          "settings": {
+            "fila": "Lodo",
+            "valor_1": "Trapo húmedo",
+            "valor_2": "Limpiador especial",
+            "valor_3": "Hay que lavarlo"
+          }
+        },
+        "fila-4": {
+          "type": "fila",
+          "settings": {
+            "fila": "Mantenimiento",
+            "valor_1": "Ninguno especial",
+            "valor_2": "Acondicionador o aceite",
+            "valor_3": "Lavadas frecuentes"
+          }
+        },
+        "fila-5": {
+          "type": "fila",
+          "settings": {
+            "fila": "Al tacto",
+            "valor_1": "Mate y flexible",
+            "valor_2": "Suave con el uso",
+            "valor_3": "Textil, puede rozar la mano"
+          }
+        }
+      },
+      "block_order": [
+        "fila-1",
+        "fila-2",
+        "fila-3",
+        "fila-4",
+        "fila-5"
+      ]
+    },
+    "colores": {
+      "type": "historia-fotos",
+      "settings": {
+        "eyebrow": "En el Atelier KYN",
+        "title": "Cuatro colores",
+        "spark_word": "colores",
+        "lead": "El color va en el recubrimiento, de orilla a orilla."
+      },
+      "blocks": {
+        "foto-1": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-urban-long-leash-skyline-blue.jpg",
+            "pie": "Skyline Blue"
+          }
+        },
+        "foto-2": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-urban-long-leash-midnight-harbor.jpg",
+            "pie": "Midnight Harbor"
+          }
+        },
+        "foto-3": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-urban-long-leash-olive-district.jpg",
+            "pie": "Olive District"
+          }
+        },
+        "foto-4": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-urban-long-leash-brownstone.jpg",
+            "pie": "Brownstone"
+          }
+        }
+      },
+      "block_order": [
+        "foto-1",
+        "foto-2",
+        "foto-3",
+        "foto-4"
+      ]
+    },
+    "cuidado": {
+      "type": "historia",
+      "settings": {
+        "tono": "claro",
+        "eyebrow": "Cuidado",
+        "title": "Enjuaga y listo",
+        "spark_word": "listo",
+        "text": "<p>Sin aceites y sin acondicionadores. Evita rociar repelente de insectos sobre la cinta, porque puede mancharla.</p>",
+        "image": "shopify://shop_images/kyn-border-collie-acostada.jpg",
+        "foto_izquierda": true
+      },
+      "blocks": {
+        "dato-1": {
+          "type": "dato",
+          "settings": {
+            "dato": "Agua",
+            "texto": "para el lodo del día"
+          }
+        },
+        "dato-2": {
+          "type": "dato",
+          "settings": {
+            "dato": "Jabón suave",
+            "texto": "si algo se pegó"
+          }
+        },
+        "dato-3": {
+          "type": "dato",
+          "settings": {
+            "dato": "Al aire",
+            "texto": "para secar"
+          }
+        }
+      },
+      "block_order": [
+        "dato-1",
+        "dato-2",
+        "dato-3"
+      ]
+    },
+    "laton": {
+      "type": "historia",
+      "settings": {
+        "tono": "oscuro",
+        "eyebrow": "La otra mitad",
+        "title": "Y se cierra con latón",
+        "spark_word": "latón",
+        "text": "<p>Una cinta así merece un herraje a su altura. Usamos latón sólido en cada broche y argolla.</p>",
+        "image": "shopify://shop_images/kyn-herraje-mosqueton.jpg",
+        "foto_izquierda": false,
+        "cta_label": "Por qué latón sólido",
+        "cta_link": "/pages/why-solid-brass"
+      }
+    }
+  },
+  "order": [
+    "portada",
+    "capas",
+    "tabla",
+    "colores",
+    "cuidado",
+    "laton"
+  ]
+}

@@ -1,0 +1,63 @@
+{%- comment -%} KYN: tabla comparativa de tres materiales. Cada bloque es una fila. {%- endcomment -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+
+<section id="tabla-{{ section.id }}" class="section historia material">
+  <div class="container">
+    <div class="material__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="historia__title" id="tabla-t-{{ section.id }}">{{ heading }}</h2>
+    </div>
+    <table class="material__tabla" role="table" aria-labelledby="tabla-t-{{ section.id }}">
+      <thead role="rowgroup">
+        <tr role="row">
+          <td role="cell"></td>
+          <th role="columnheader" scope="col">{{ section.settings.col_1 | escape }}</th>
+          <th role="columnheader" scope="col">{{ section.settings.col_2 | escape }}</th>
+          <th role="columnheader" scope="col">{{ section.settings.col_3 | escape }}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {%- for block in section.blocks -%}
+          <tr role="row" {{ block.shopify_attributes }}>
+            <th role="rowheader" scope="row">{{ block.settings.fila | escape }}</th>
+            <td role="cell">{{ block.settings.valor_1 | escape }}</td>
+            <td role="cell">{{ block.settings.valor_2 | escape }}</td>
+            <td role="cell">{{ block.settings.valor_3 | escape }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    {%- if section.settings.nota != blank -%}<p class="material__nota">{{ section.settings.nota | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material, comparación",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Frente a frente" },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título" },
+    { "type": "text", "id": "col_1", "label": "Columna 1, la destacada", "default": "BioThane®" },
+    { "type": "text", "id": "col_2", "label": "Columna 2", "default": "Cuero" },
+    { "type": "text", "id": "col_3", "label": "Columna 3", "default": "Nylon" },
+    { "type": "textarea", "id": "nota", "label": "Nota" }
+  ],
+  "blocks": [
+    { "type": "fila", "name": "Fila", "settings": [
+      { "type": "text", "id": "fila", "label": "Tema", "default": "Agua" },
+      { "type": "text", "id": "valor_1", "label": "Columna 1" },
+      { "type": "text", "id": "valor_2", "label": "Columna 2" },
+      { "type": "text", "id": "valor_3", "label": "Columna 3" }
+    ] }
+  ],
+  "presets": [ { "name": "Material, comparación" } ]
+}
+{% endschema %}
