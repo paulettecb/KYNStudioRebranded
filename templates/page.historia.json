@@ -6,7 +6,7 @@
         "portada": true,
         "tono": "lila",
         "eyebrow": "Nuestra historia",
-        "title": "KYN nació en el asfalto.",
+        "title": "KYN nació en el asfalto",
         "spark_word": "asfalto",
         "text": "<p>Hola, somos Paulette y Kenna. Vinimos a contarte cómo empezó todo.</p>",
         "image": "shopify://shop_images/kyn-kenna-01.jpg",
@@ -18,7 +18,7 @@
       "settings": {
         "tono": "oscuro",
         "eyebrow": "El origen",
-        "title": "Una verdad incómoda.",
+        "title": "Una verdad incómoda",
         "spark_word": "incómoda",
         "text": "<p>KYN salió de la vida compartida con Kenna, mi Border Collie. Juntas atravesamos procesos de salud, entrenamiento, pérdidas y bajones de salud mental.</p><p>Todo eso nos enseñó algo. En los momentos críticos, el equipo no debería ser una variable de error.</p><p>Necesitábamos algo que estuviera a nuestra altura.</p>",
         "image": "shopify://shop_images/kyn-kenna-04.jpg",
@@ -75,7 +75,7 @@
       ],
       "settings": {
         "eyebrow": "Quien lo prueba primero",
-        "title": "Ella es Kenna.",
+        "title": "Ella es Kenna",
         "spark_word": "Kenna",
         "lead": "Prueba el equipo donde importa, en la vida real."
       }
@@ -96,10 +96,10 @@
       "type": "historia",
       "settings": {
         "tono": "lila",
-        "eyebrow": "El manifiesto BioThane®",
-        "title": "Extraordinario, pero incomprendido.",
-        "spark_word": "Extraordinario",
-        "text": "<p>Es una cinta técnica de poliéster, recubierta con un polímero sellado. En el Atelier KYN la llevamos a su máximo potencial, con latón sólido y ensamblaje mecánico de precisión.</p>",
+        "eyebrow": "El material",
+        "title": "El manifiesto BioThane®",
+        "spark_word": "manifiesto",
+        "text": "<p>Es un material extraordinario, pero incomprendido. Una cinta técnica de poliéster, recubierta con un polímero sellado.</p><p>En el Atelier KYN la llevamos a su máximo potencial, con latón sólido y ensamblaje mecánico de precisión.</p>",
         "image": "shopify://shop_images/kyn-herraje-mosqueton.jpg",
         "foto_izquierda": true,
         "cta_label": "Por qué BioThane®",
@@ -139,7 +139,7 @@
       "settings": {
         "tono": "oscuro",
         "eyebrow": "La promesa",
-        "title": "Por eso KYN es modular.",
+        "title": "Por eso KYN es modular",
         "spark_word": "modular",
         "text": "<p>Diseñamos el equipo que nosotras necesitábamos. Piezas que se adaptan al ritmo de la ciudad, al silencio del bosque y al rigor del entrenamiento.</p><p>Para quienes vivimos la vida real con nuestros perros.</p>",
         "image": "shopify://shop_images/kyn-crossbody-galeria-brownstone.jpg",
