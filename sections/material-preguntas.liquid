@@ -1,0 +1,44 @@
+{%- comment -%} KYN: preguntas frecuentes. Cada bloque es una pregunta. {%- endcomment -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+
+<section id="preguntas-{{ section.id }}" class="section historia preguntas">
+  <div class="container preguntas__grid">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="historia__title">{{ heading }}</h2>
+    </div>
+    <div class="preguntas__lista">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
+          <summary>{{ block.settings.pregunta | escape }}</summary>
+          <div class="historia__rte">{{ block.settings.respuesta }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material, preguntas",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Lo que todos preguntan" },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título" }
+  ],
+  "blocks": [
+    { "type": "pregunta", "name": "Pregunta", "settings": [
+      { "type": "text", "id": "pregunta", "label": "Pregunta" },
+      { "type": "richtext", "id": "respuesta", "label": "Respuesta" }
+    ] }
+  ],
+  "presets": [ { "name": "Material, preguntas" } ]
+}
+{% endschema %}
