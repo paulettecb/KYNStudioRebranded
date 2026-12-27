@@ -226,8 +226,8 @@
       "type": "material-preguntas",
       "settings": {
         "eyebrow": "Preguntas",
-        "title": "Lo que todos preguntan",
-        "spark_word": "preguntan"
+        "title": "Resolvemos tus dudas",
+        "spark_word": "dudas"
       },
       "blocks": {
         "pregunta-1": {
