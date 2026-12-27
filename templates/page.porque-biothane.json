@@ -52,71 +52,6 @@
         "capa-3"
       ]
     },
-    "tabla": {
-      "type": "material-tabla",
-      "settings": {
-        "eyebrow": "La comparación",
-        "title": "Tres materiales, un charco",
-        "spark_word": "charco",
-        "col_1": "BioThane®",
-        "col_2": "Cuero",
-        "col_3": "Nylon"
-      },
-      "blocks": {
-        "fila-1": {
-          "type": "fila",
-          "settings": {
-            "fila": "Agua",
-            "valor_1": "No la absorbe",
-            "valor_2": "La absorbe y se endurece al secar",
-            "valor_3": "La absorbe y tarda en secar"
-          }
-        },
-        "fila-2": {
-          "type": "fila",
-          "settings": {
-            "fila": "Olor",
-            "valor_1": "Se va al enjuagar",
-            "valor_2": "Puede guardarlo",
-            "valor_3": "Lo guarda entre las fibras"
-          }
-        },
-        "fila-3": {
-          "type": "fila",
-          "settings": {
-            "fila": "Lodo",
-            "valor_1": "Trapo húmedo",
-            "valor_2": "Limpiador especial",
-            "valor_3": "Hay que lavarlo"
-          }
-        },
-        "fila-4": {
-          "type": "fila",
-          "settings": {
-            "fila": "Mantenimiento",
-            "valor_1": "Ninguno especial",
-            "valor_2": "Acondicionador o aceite",
-            "valor_3": "Lavadas frecuentes"
-          }
-        },
-        "fila-5": {
-          "type": "fila",
-          "settings": {
-            "fila": "Al tacto",
-            "valor_1": "Mate y flexible",
-            "valor_2": "Suave con el uso",
-            "valor_3": "Textil, puede rozar la mano"
-          }
-        }
-      },
-      "block_order": [
-        "fila-1",
-        "fila-2",
-        "fila-3",
-        "fila-4",
-        "fila-5"
-      ]
-    },
     "colores": {
       "type": "historia-fotos",
       "settings": {
@@ -215,14 +150,153 @@
         "cta_label": "Por qué latón sólido",
         "cta_link": "/pages/why-solid-brass"
       }
+    },
+    "charco": {
+      "type": "material-charco",
+      "settings": {
+        "eyebrow": "La prueba",
+        "title": "Tres materiales, un charco",
+        "spark_word": "charco",
+        "lead": "Elige una prueba y mira cómo sale cada uno.",
+        "col_1": "BioThane®",
+        "col_2": "Cuero",
+        "col_3": "Nylon"
+      },
+      "blocks": {
+        "prueba-1": {
+          "type": "prueba",
+          "settings": {
+            "prueba": "agua",
+            "fila": "Agua",
+            "valor_1": "No la absorbe",
+            "valor_2": "La absorbe y se endurece al secar",
+            "valor_3": "La absorbe y tarda en secar"
+          }
+        },
+        "prueba-2": {
+          "type": "prueba",
+          "settings": {
+            "prueba": "lodo",
+            "fila": "Lodo",
+            "valor_1": "Trapo húmedo",
+            "valor_2": "Limpiador especial",
+            "valor_3": "Hay que lavarlo"
+          }
+        },
+        "prueba-3": {
+          "type": "prueba",
+          "settings": {
+            "prueba": "olor",
+            "fila": "Olor",
+            "valor_1": "Se va al enjuagar",
+            "valor_2": "Puede guardarlo",
+            "valor_3": "Lo guarda entre las fibras"
+          }
+        },
+        "prueba-4": {
+          "type": "prueba",
+          "settings": {
+            "prueba": "mantenimiento",
+            "fila": "Mantenimiento",
+            "valor_1": "Ninguno especial",
+            "valor_2": "Acondicionador o aceite",
+            "valor_3": "Lavadas frecuentes"
+          }
+        },
+        "prueba-5": {
+          "type": "prueba",
+          "settings": {
+            "prueba": "tacto",
+            "fila": "Al tacto",
+            "valor_1": "Mate y flexible",
+            "valor_2": "Suave con el uso",
+            "valor_3": "Textil, puede rozar la mano"
+          }
+        }
+      },
+      "block_order": [
+        "prueba-1",
+        "prueba-2",
+        "prueba-3",
+        "prueba-4",
+        "prueba-5"
+      ]
+    },
+    "preguntas": {
+      "type": "material-preguntas",
+      "settings": {
+        "eyebrow": "Preguntas",
+        "title": "Lo que todos preguntan",
+        "spark_word": "preguntan"
+      },
+      "blocks": {
+        "pregunta-1": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Se siente como plástico?",
+            "respuesta": "<p>Es mate y flexible, con un grano grabado parecido al del cuero.</p>"
+          }
+        },
+        "pregunta-2": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Aguanta a un perro que jala fuerte?",
+            "respuesta": "<p>Sí. La cinta resiste 450 kg por pulgada de ancho. Si tu perro jala mucho, elige el Carabiner de uso rudo en tu Urban Leash.</p>"
+          }
+        },
+        "pregunta-3": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Se decolora con el sol?",
+            "respuesta": "<p>El recubrimiento resiste los rayos UV, así que está pensado para vivir afuera.</p>"
+          }
+        },
+        "pregunta-4": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Puede ir al mar?",
+            "respuesta": "<p>Sí. Al terminar, enjuaga la cinta y los herrajes con agua dulce y deja secar al aire.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pregunta-1",
+        "pregunta-2",
+        "pregunta-3",
+        "pregunta-4"
+      ]
+    },
+    "productos": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "El sistema KYN",
+        "eyebrow_font": "sans",
+        "eyebrow_size": 13,
+        "heading": "Ahora elige la tuya",
+        "heading_font": "sans",
+        "heading_size": 48,
+        "spark_word": "la tuya",
+        "spark_font": "display",
+        "spark_size": 48,
+        "collection": "the-kyn-modular-system",
+        "product_limit": 4,
+        "product_heading_font": "sans",
+        "product_heading_size": 18,
+        "cta_label": "Ver todo",
+        "cta_label_font": "sans",
+        "cta_label_size": 13,
+        "cta_link": "/collections/the-kyn-modular-system"
+      }
     }
   },
   "order": [
     "portada",
     "capas",
-    "tabla",
+    "charco",
     "colores",
     "cuidado",
-    "laton"
+    "preguntas",
+    "laton",
+    "productos"
   ]
 }
