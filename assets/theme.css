@@ -429,7 +429,7 @@ p{margin:0;}
   .historia__title{font-size:34px;}
   .historia__title .spark{font-size:min(84px,15vw);}
   .historia--portada .historia__title{font-size:42px;}
-  .historia--portada .historia__title .spark{font-size:min(110px,21vw);}
+  .historia--portada .historia__title .spark{font-size:min(110px,17.8vw);}
   .historia-fotos__tira li{flex:0 0 56vw;max-width:260px;}
 }
 
