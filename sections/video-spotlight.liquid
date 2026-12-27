@@ -9,7 +9,10 @@
 <section id="video-spotlight-{{ section.id }}" class="section video-spotlight" style="background: {{ section.settings.bg }};">
   <div class="container">
     <div class="video-spotlight__frame">
-      {%- if section.settings.video != blank -%}
+      {%- if section.settings.archivo != blank -%}
+        {%- assign poster = section.settings.archivo | replace: '.mp4', '-poster.jpg' -%}
+        <video class="video-spotlight__video" src="{{ section.settings.archivo | asset_url }}" poster="{{ poster | asset_url }}" autoplay loop muted playsinline preload="metadata"></video>
+      {%- elsif section.settings.video != blank -%}
         {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, preload: 'metadata', class: 'video-spotlight__video' }}
       {%- else -%}
         <div class="video-spotlight__placeholder">{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder' }}</div>
@@ -60,6 +63,7 @@
   "settings": [
     { "type": "color", "id": "bg", "label": "Background", "default": "#FFFDF8" },
     { "type": "video", "id": "video", "label": "Video" },
+    { "type": "text", "id": "archivo", "label": "Video desde el tema", "info": "Nombre del archivo .mp4 en assets. Si lo llenas, reemplaza al Video." },
 
     { "type": "header", "content": "Eyebrow" },
     { "type": "text",  "id": "eyebrow", "label": "Eyebrow" },
