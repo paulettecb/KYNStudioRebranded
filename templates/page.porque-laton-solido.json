@@ -1,0 +1,216 @@
+{
+  "sections": {
+    "portada": {
+      "type": "historia",
+      "settings": {
+        "portada": true,
+        "tono": "lila",
+        "eyebrow": "Por qué latón sólido",
+        "title": "Dorado hasta el centro",
+        "spark_word": "centro",
+        "text": "<p>El color que ves es el metal. Sin baño y sin capas que se puedan pelar.</p>",
+        "image": "shopify://shop_images/kyn-crossbody-detalle.jpg",
+        "foto_izquierda": false,
+        "cta_label": "Ver el sistema",
+        "cta_link": "/collections/the-kyn-modular-system"
+      }
+    },
+    "raspa": {
+      "type": "material-raspa",
+      "settings": {
+        "eyebrow": "La prueba",
+        "title": "Anda, ráspalos",
+        "spark_word": "ráspalos",
+        "lead": "Los dos se ven iguales. Pasa el dedo o el mouse encima.",
+        "nombre_1": "Baño dorado",
+        "texto_1": "Abajo hay zinc o acero.",
+        "nombre_2": "Latón sólido",
+        "texto_2": "Abajo hay más latón.",
+        "boton": "Raspar los dos",
+        "boton_otra": "Dejarlos como nuevos"
+      }
+    },
+    "caracter": {
+      "type": "historia",
+      "settings": {
+        "tono": "oscuro",
+        "eyebrow": "Con los años",
+        "title": "Envejece con carácter",
+        "spark_word": "carácter",
+        "text": "<p>Con el uso, el latón toma una pátina suave. Es la marca de los paseos que ya diste.</p><p>Si lo prefieres brillante, lo pules y vuelve.</p>",
+        "image": "shopify://shop_images/kyn-herraje-mosqueton.jpg",
+        "foto_izquierda": true
+      },
+      "blocks": {
+        "dato-1": {
+          "type": "dato",
+          "settings": {
+            "dato": "Sin baño",
+            "texto": "nada que se descascare"
+          }
+        },
+        "dato-2": {
+          "type": "dato",
+          "settings": {
+            "dato": "Sin hierro",
+            "texto": "no le sale óxido rojo"
+          }
+        },
+        "dato-3": {
+          "type": "dato",
+          "settings": {
+            "dato": "Con peso",
+            "texto": "se siente en la mano"
+          }
+        }
+      },
+      "block_order": [
+        "dato-1",
+        "dato-2",
+        "dato-3"
+      ]
+    },
+    "origen": {
+      "type": "historia",
+      "settings": {
+        "tono": "lila",
+        "eyebrow": "De dónde viene",
+        "title": "Probado por caballos",
+        "spark_word": "caballos",
+        "text": "<p>El latón lleva siglos en equipo ecuestre, en barcos y en herramientas de trabajo. Lugares donde un herraje que falla sale caro.</p><p>En el Atelier KYN lo elegimos por lo mismo. El equipo de tu perro debe durar.</p>",
+        "image": "shopify://shop_images/kyn-carabiner-uso-rudo.jpg",
+        "foto_izquierda": false
+      }
+    },
+    "cuidado": {
+      "type": "historia",
+      "settings": {
+        "tono": "claro",
+        "eyebrow": "Cuidado",
+        "title": "Un trapo y ya",
+        "spark_word": "ya",
+        "text": "<p>Si fue al mar, enjuágalo con agua dulce ese mismo día. La sal es lo que más lo marca.</p>",
+        "image": "shopify://shop_images/kyn-border-collie-mirando.jpg",
+        "foto_izquierda": true
+      },
+      "blocks": {
+        "dato-1": {
+          "type": "dato",
+          "settings": {
+            "dato": "Agua y jabón",
+            "texto": "para la tierra"
+          }
+        },
+        "dato-2": {
+          "type": "dato",
+          "settings": {
+            "dato": "Trapo seco",
+            "texto": "al terminar"
+          }
+        },
+        "dato-3": {
+          "type": "dato",
+          "settings": {
+            "dato": "Pulidor de latón",
+            "texto": "solo si extrañas el brillo"
+          }
+        }
+      },
+      "block_order": [
+        "dato-1",
+        "dato-2",
+        "dato-3"
+      ]
+    },
+    "preguntas": {
+      "type": "material-preguntas",
+      "settings": {
+        "eyebrow": "Preguntas",
+        "title": "Resolvemos tus dudas",
+        "spark_word": "dudas"
+      },
+      "blocks": {
+        "pregunta-1": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Es oro?",
+            "respuesta": "<p>Es latón, una aleación de cobre y zinc. El tono dorado es suyo.</p>"
+          }
+        },
+        "pregunta-2": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Se oxida?",
+            "respuesta": "<p>No le sale óxido rojo, porque no lleva hierro. Con el aire y la humedad se oscurece poco a poco, y eso es la pátina.</p>"
+          }
+        },
+        "pregunta-3": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Se puede poner verde?",
+            "respuesta": "<p>Puede pasar si se queda húmedo o con sal. Se quita con agua, jabón suave y un trapo.</p>"
+          }
+        },
+        "pregunta-4": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cómo le regreso el brillo?",
+            "respuesta": "<p>Con un pulidor para latón y un trapo suave. Cuida que no toque la cinta, y enjuaga al final.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pregunta-1",
+        "pregunta-2",
+        "pregunta-3",
+        "pregunta-4"
+      ]
+    },
+    "biothane": {
+      "type": "historia",
+      "settings": {
+        "tono": "oscuro",
+        "eyebrow": "La otra mitad",
+        "title": "Y se une con BioThane®",
+        "spark_word": "",
+        "text": "<p>La cinta que se enjuaga y sale a la calle otra vez. Conoce por qué la elegimos.</p>",
+        "image": "shopify://shop_images/kyn-biothane-rollos.jpg",
+        "foto_izquierda": false,
+        "cta_label": "Por qué BioThane®",
+        "cta_link": "/pages/why-biothane"
+      }
+    },
+    "productos": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "El sistema KYN",
+        "eyebrow_font": "sans",
+        "eyebrow_size": 13,
+        "heading": "Ahora elige la tuya",
+        "heading_font": "sans",
+        "heading_size": 48,
+        "spark_word": "la tuya",
+        "spark_font": "display",
+        "spark_size": 48,
+        "collection": "the-kyn-modular-system",
+        "product_limit": 4,
+        "product_heading_font": "sans",
+        "product_heading_size": 18,
+        "cta_label": "Ver todo",
+        "cta_label_font": "sans",
+        "cta_label_size": 13,
+        "cta_link": "/collections/the-kyn-modular-system"
+      }
+    }
+  },
+  "order": [
+    "portada",
+    "raspa",
+    "caracter",
+    "origen",
+    "cuidado",
+    "preguntas",
+    "biothane",
+    "productos"
+  ]
+}

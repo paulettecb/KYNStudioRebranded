@@ -1,0 +1,75 @@
+{%- comment -%}
+  KYN: "Raspa y compara". Dos herrajes con una capa que se quita con el dedo o el mouse.
+  Debajo del bañado aparece metal gris. Debajo del sólido, más latón. Usa assets/kyn-raspa.js
+{%- endcomment -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+{%- assign piezas = 'banado,solido' | split: ',' -%}
+
+<section id="raspa-{{ section.id }}" class="section historia historia--claro raspa" data-raspa>
+  <div class="container">
+    <div class="material__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="historia__title">{{ heading }}</h2>
+      {%- if section.settings.lead != blank -%}<p class="charco__lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+    </div>
+    <div class="raspa__pista">
+      {%- for p in piezas -%}
+        {%- if p == 'banado' -%}
+          {%- assign nombre = section.settings.nombre_1 -%}{%- assign abajo = section.settings.texto_1 -%}
+        {%- else -%}
+          {%- assign nombre = section.settings.nombre_2 -%}{%- assign abajo = section.settings.texto_2 -%}
+        {%- endif -%}
+        <div class="raspa__pieza raspa__pieza--{{ p }}" data-pieza="{{ p }}">
+          <div class="raspa__dibujo" aria-hidden="true">
+            <svg viewBox="0 0 300 372">
+              <g class="raspa__fondo" fill="none" stroke-linecap="round">
+                <circle cx="150" cy="56" r="32" stroke-width="22"/>
+                <path stroke-width="30" d="M150 100V126"/>
+                <path stroke-width="46" d="M150 140C92 140 58 184 58 240C58 300 98 340 150 340C202 340 242 300 242 240C242 184 208 140 150 140Z"/>
+              </g>
+            </svg>
+            <canvas width="600" height="744"></canvas>
+            <svg class="raspa__linea" viewBox="0 0 300 372">
+              <g fill="none" stroke-linecap="round">
+                <path stroke="#7A5A1C" stroke-opacity=".55" stroke-width="3" d="M191 146L170 186M264 250L220 250M138 100h24M138 112h24"/>
+                <path stroke="#fff" stroke-opacity=".7" stroke-width="7" d="M48 226C50 196 66 166 94 148M128 40C134 34 142 31 150 31"/>
+              </g>
+            </svg>
+          </div>
+          <h3>{{ nombre | escape }}</h3>
+          <p aria-live="polite">{{ abajo | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="raspa__accion" hidden>
+      <button type="button" class="kyn-btn historia__btn" data-raspar="{{ section.settings.boton | escape }}" data-reiniciar="{{ section.settings.boton_otra | escape }}">{{ section.settings.boton | escape }}</button>
+    </div>
+  </div>
+</section>
+<script src="{{ 'kyn-raspa.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Raspa y compara",
+  "enabled_on": { "templates": ["page"] },
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Anda, ráspalos" },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título" },
+    { "type": "text", "id": "lead", "label": "Texto" },
+    { "type": "text", "id": "nombre_1", "label": "Nombre del bañado", "default": "Baño dorado" },
+    { "type": "text", "id": "texto_1", "label": "Lo que aparece abajo", "default": "Abajo hay otro metal." },
+    { "type": "text", "id": "nombre_2", "label": "Nombre del sólido", "default": "Latón sólido" },
+    { "type": "text", "id": "texto_2", "label": "Lo que aparece abajo", "default": "Abajo hay más latón." },
+    { "type": "text", "id": "boton", "label": "Botón", "default": "Raspar los dos" },
+    { "type": "text", "id": "boton_otra", "label": "Botón para reiniciar", "default": "Dejarlos como nuevos" }
+  ],
+  "presets": [ { "name": "Raspa y compara" } ]
+}
+{% endschema %}
