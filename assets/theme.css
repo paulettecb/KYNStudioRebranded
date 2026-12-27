@@ -386,6 +386,7 @@ p{margin:0;}
 /* ============================================================
    NUESTRA HISTORIA
    ============================================================ */
+/* Usado por sections/historia.liquid y sections/historia-fotos.liquid */
 .historia--claro{background:var(--periwinkle-100);}
 .historia--oscuro{background:var(--periwinkle-800);}
 .historia__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center;}
@@ -418,6 +419,10 @@ p{margin:0;}
 .historia-fotos__tira li{position:relative;flex:1 0 190px;aspect-ratio:4/5.4;scroll-snap-align:center;}
 .historia-fotos__tira li:nth-child(even){transform:translateY(16px);}
 .historia-fotos__tira:focus-visible{outline:2px solid var(--periwinkle-700);outline-offset:-2px;}
+@media (max-width:1100px){
+  .historia__grid,.historia__grid--izq{gap:44px;}
+  .historia--portada .historia__title{font-size:50px;}
+}
 @media (max-width:900px){
   .historia__grid,.historia__grid--izq{grid-template-columns:minmax(0,1fr);gap:36px;}
   .historia__foto,.historia__grid--izq .historia__foto{order:-1;max-width:320px;}
