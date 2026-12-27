@@ -381,6 +381,51 @@ p{margin:0;}
 .review-card__author span{display:block;font-family:var(--font-accent);font-size:16px;color:var(--periwinkle-600);}
 
 /* ============================================================
+   NUESTRA HISTORIA
+   ============================================================ */
+.historia--claro{background:var(--periwinkle-100);}
+.historia--oscuro{background:var(--periwinkle-800);}
+.historia__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center;}
+.historia__grid--sola{grid-template-columns:minmax(0,1fr);}
+.historia__grid--izq{grid-template-columns:minmax(0,5fr) minmax(0,7fr);}
+.historia__grid--izq .historia__foto{order:-1;}
+.historia__title{font-weight:800;font-size:46px;line-height:1.02;letter-spacing:var(--tracking-tight);color:var(--ink-900);margin:14px 0 22px;text-wrap:balance;}
+.historia__title .spark{display:block;font-size:min(104px,8vw);line-height:.95;}
+.historia--portada .historia__title{font-size:60px;}
+.historia--portada .historia__title .spark{font-size:min(148px,11vw);}
+.historia__rte{color:var(--ink-700);font-size:18px;line-height:1.6;max-width:54ch;}
+.historia__rte p{margin:0 0 14px;}
+.historia__btn{background:var(--periwinkle-700);color:#fff;}
+.historia__btn:hover{background:var(--periwinkle-800);}
+.historia .kyn-btn{margin-top:18px;}
+.historia__foto{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin:0 auto;}
+.historia__foto img,.historia-fotos__tira img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:5%;box-sizing:border-box;-webkit-clip-path:url(#kyn-marco-clip);clip-path:url(#kyn-marco-clip);}
+.historia__marco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.historia__datos{list-style:none;margin:28px 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:22px 40px;}
+.historia__datos strong{display:block;font-weight:800;font-size:32px;line-height:1.1;color:var(--periwinkle-800);}
+.historia__datos span{color:var(--ink-700);font-size:15px;}
+.historia--oscuro .historia__title{color:#fff;}
+.historia--oscuro .historia__title .spark{color:var(--periwinkle-300);}
+.historia--oscuro .historia__rte{color:var(--periwinkle-100);}
+.historia--oscuro .eyebrow{color:var(--periwinkle-200);}
+.historia-fotos{overflow:hidden;}
+.historia-fotos__head{text-align:center;}
+.historia-fotos__head p{color:var(--ink-700);font-size:18px;margin:0;}
+.historia-fotos__tira{list-style:none;margin:36px auto 0;padding:24px;max-width:1360px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;}
+.historia-fotos__tira li{position:relative;flex:1 0 190px;aspect-ratio:4/5.4;scroll-snap-align:center;}
+.historia-fotos__tira li:nth-child(even){transform:translateY(16px);}
+.historia-fotos__tira:focus-visible{outline:2px solid var(--periwinkle-700);outline-offset:-2px;}
+@media (max-width:900px){
+  .historia__grid,.historia__grid--izq{grid-template-columns:minmax(0,1fr);gap:36px;}
+  .historia__foto,.historia__grid--izq .historia__foto{order:-1;max-width:320px;}
+  .historia__title{font-size:34px;}
+  .historia__title .spark{font-size:min(84px,17vw);}
+  .historia--portada .historia__title{font-size:42px;}
+  .historia--portada .historia__title .spark{font-size:min(110px,21vw);}
+  .historia-fotos__tira li{flex:0 0 56vw;max-width:260px;}
+}
+
+/* ============================================================
    COMUNIDAD Y REDES
    ============================================================ */
 .comunidad__inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;}

@@ -1,0 +1,83 @@
+{%- comment -%}
+  KYN: bloque de la pagina "Nuestra historia". Texto con foto en marco Trazo suelto, datos opcionales y boton.
+{%- endcomment -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+{%- assign tag = 'h2' -%}
+{%- if section.settings.portada -%}{%- assign tag = 'h1' -%}{%- endif -%}
+
+<section id="historia-{{ section.id }}" class="section historia historia--{{ section.settings.tono }}{% if section.settings.portada %} historia--portada{% endif %}">
+  <div class="container historia__grid{% if section.settings.image == blank %} historia__grid--sola{% endif %}{% if section.settings.foto_izquierda %} historia__grid--izq{% endif %}">
+    <div class="historia__text">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <{{ tag }} class="historia__title">{{ heading }}</{{ tag }}>
+      {%- if section.settings.text != blank -%}<div class="historia__rte">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="historia__datos">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.dato | escape }}</strong>
+              <span>{{ block.settings.texto | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank and section.settings.cta_link != blank -%}
+        <a class="kyn-btn kyn-btn--lg {% if section.settings.tono == 'oscuro' %}kyn-btn--secondary{% else %}historia__btn{% endif %}" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <div class="historia__foto">
+        {%- assign foto_alt = section.settings.image.alt | default: section.settings.title -%}
+        {%- assign carga = 'lazy' -%}
+        {%- if section.settings.portada -%}{%- assign carga = 'eager' -%}{%- endif -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag:
+          widths: '300, 400, 600, 800, 1000',
+          sizes: '(max-width: 900px) 84vw, 440px',
+          alt: foto_alt,
+          loading: carga
+        }}
+        {% render 'pdp-marco', class: 'historia__marco' %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Historia, texto y foto",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "checkbox", "id": "portada", "label": "Es la portada de la página", "info": "Título más grande. Solo una por página.", "default": false },
+    { "type": "select", "id": "tono", "label": "Fondo", "default": "lila",
+      "options": [
+        { "value": "lila", "label": "Lila" },
+        { "value": "claro", "label": "Lila claro" },
+        { "value": "oscuro", "label": "Azul oscuro" }
+      ] },
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Nuestra historia" },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "image_picker", "id": "image", "label": "Foto", "info": "Vertical 4:5" },
+    { "type": "checkbox", "id": "foto_izquierda", "label": "Foto a la izquierda", "default": false },
+    { "type": "text", "id": "cta_label", "label": "Texto del botón" },
+    { "type": "url", "id": "cta_link", "label": "Liga del botón" }
+  ],
+  "blocks": [
+    { "type": "dato", "name": "Dato", "settings": [
+      { "type": "text", "id": "dato", "label": "Dato", "default": "450 kg" },
+      { "type": "text", "id": "texto", "label": "Explicación", "default": "de resistencia a la tracción" }
+    ] }
+  ],
+  "presets": [ { "name": "Historia, texto y foto" } ]
+}
+{% endschema %}

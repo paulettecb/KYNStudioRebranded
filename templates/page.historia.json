@@ -1,0 +1,160 @@
+{
+  "sections": {
+    "portada": {
+      "type": "historia",
+      "settings": {
+        "portada": true,
+        "tono": "lila",
+        "eyebrow": "Nuestra historia",
+        "title": "KYN nació en el asfalto.",
+        "spark_word": "asfalto",
+        "text": "<p>Hola, somos Paulette y Kenna. Vinimos a contarte cómo empezó todo.</p>",
+        "image": "shopify://shop_images/kyn-kenna-01.jpg",
+        "foto_izquierda": false
+      }
+    },
+    "origen": {
+      "type": "historia",
+      "settings": {
+        "tono": "oscuro",
+        "eyebrow": "El origen",
+        "title": "Una verdad incómoda.",
+        "spark_word": "incómoda",
+        "text": "<p>KYN salió de la vida compartida con Kenna, mi Border Collie. Juntas atravesamos procesos de salud, entrenamiento, pérdidas y bajones de salud mental.</p><p>Todo eso nos enseñó algo. En los momentos críticos, el equipo no debería ser una variable de error.</p><p>Necesitábamos algo que estuviera a nuestra altura.</p>",
+        "image": "shopify://shop_images/kyn-kenna-04.jpg",
+        "foto_izquierda": true
+      }
+    },
+    "fotos": {
+      "type": "historia-fotos",
+      "blocks": {
+        "foto-2": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-kenna-02.jpg"
+          }
+        },
+        "foto-5": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-kenna-05.jpg"
+          }
+        },
+        "foto-3": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-kenna-03.jpg"
+          }
+        },
+        "foto-8": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-kenna-08.jpg"
+          }
+        },
+        "foto-7": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-kenna-07.jpg"
+          }
+        },
+        "foto-6": {
+          "type": "foto",
+          "settings": {
+            "image": "shopify://shop_images/kyn-kenna-06.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "foto-2",
+        "foto-5",
+        "foto-3",
+        "foto-8",
+        "foto-7",
+        "foto-6"
+      ],
+      "settings": {
+        "eyebrow": "Quien lo prueba primero",
+        "title": "Ella es Kenna.",
+        "spark_word": "Kenna",
+        "lead": "Prueba el equipo donde importa, en la vida real."
+      }
+    },
+    "brecha": {
+      "type": "historia",
+      "settings": {
+        "tono": "claro",
+        "eyebrow": "La brecha técnica",
+        "title": "Me negué a que suficiente fuera el estándar.",
+        "spark_word": "suficiente",
+        "text": "<p>Descubrí que en México el equipo resistente era sinónimo de básico, tosco o poco estético.</p><p>En otros países el BioThane® ya era el estándar de alto desempeño. Aquí seguíamos con materiales que absorben humedad, guardan olores y fallan bajo presión.</p>",
+        "image": "shopify://shop_images/kyn-biothane-rollos.jpg",
+        "foto_izquierda": false
+      }
+    },
+    "material": {
+      "type": "historia",
+      "settings": {
+        "tono": "lila",
+        "eyebrow": "El manifiesto BioThane®",
+        "title": "Extraordinario, pero incomprendido.",
+        "spark_word": "Extraordinario",
+        "text": "<p>Es una cinta técnica de poliéster, recubierta con un polímero sellado. En el Atelier KYN la llevamos a su máximo potencial, con latón sólido y ensamblaje mecánico de precisión.</p>",
+        "image": "shopify://shop_images/kyn-herraje-mosqueton.jpg",
+        "foto_izquierda": true,
+        "cta_label": "Por qué BioThane®",
+        "cta_link": "/pages/why-biothane"
+      },
+      "blocks": {
+        "dato-1": {
+          "type": "dato",
+          "settings": {
+            "dato": "100%",
+            "texto": "hidrofóbico"
+          }
+        },
+        "dato-2": {
+          "type": "dato",
+          "settings": {
+            "dato": "450 kg",
+            "texto": "de resistencia a la tracción"
+          }
+        },
+        "dato-3": {
+          "type": "dato",
+          "settings": {
+            "dato": "Latón sólido",
+            "texto": "en todos los herrajes"
+          }
+        }
+      },
+      "block_order": [
+        "dato-1",
+        "dato-2",
+        "dato-3"
+      ]
+    },
+    "promesa": {
+      "type": "historia",
+      "settings": {
+        "tono": "oscuro",
+        "eyebrow": "La promesa",
+        "title": "Por eso KYN es modular.",
+        "spark_word": "modular",
+        "text": "<p>Diseñamos el equipo que nosotras necesitábamos. Piezas que se adaptan al ritmo de la ciudad, al silencio del bosque y al rigor del entrenamiento.</p><p>Para quienes vivimos la vida real con nuestros perros.</p>",
+        "image": "shopify://shop_images/kyn-crossbody-galeria-brownstone.jpg",
+        "foto_izquierda": false,
+        "cta_label": "Ver el sistema",
+        "cta_link": "/collections/the-kyn-modular-system"
+      }
+    }
+  },
+  "order": [
+    "portada",
+    "origen",
+    "fotos",
+    "brecha",
+    "material",
+    "promesa"
+  ]
+}
