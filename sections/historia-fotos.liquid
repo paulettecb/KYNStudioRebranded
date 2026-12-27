@@ -1,0 +1,42 @@
+{%- comment -%} KYN: tira de fotos con marco Trazo suelto. En celular se desliza. {%- endcomment -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+
+<section id="historia-fotos-{{ section.id }}" class="section historia-fotos">
+  <div class="container historia-fotos__head">
+    {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+    <h2 class="historia__title">{{ heading }}</h2>
+    {%- if section.settings.lead != blank -%}<p>{{ section.settings.lead | escape }}</p>{%- endif -%}
+  </div>
+  <ul class="historia-fotos__tira" tabindex="0" aria-label="{{ section.settings.title | escape }}">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.image != blank -%}
+        <li {{ block.shopify_attributes }}>
+          {%- assign foto_alt = block.settings.image.alt | default: section.settings.title -%}
+          {{ block.settings.image | image_url: width: 700 | image_tag: widths: '200, 300, 400, 550, 700', sizes: '(max-width: 900px) 56vw, 250px', alt: foto_alt, loading: 'lazy' }}
+          {% render 'pdp-marco', class: 'historia__marco' %}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Historia, tira de fotos",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Ella es Kenna" },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título", "default": "Kenna" },
+    { "type": "textarea", "id": "lead", "label": "Texto" }
+  ],
+  "blocks": [ { "type": "foto", "name": "Foto", "settings": [ { "type": "image_picker", "id": "image", "label": "Foto", "info": "Vertical 4:5" } ] } ],
+  "presets": [ { "name": "Historia, tira de fotos", "blocks": [ { "type": "foto" }, { "type": "foto" }, { "type": "foto" } ] } ]
+}
+{% endschema %}
