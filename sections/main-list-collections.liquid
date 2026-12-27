@@ -20,7 +20,8 @@
             {%- if collection.image -%}
               <div class="collist-card__img">
                 {%- assign coll_alt = collection.image.alt | default: collection.title -%}
-                {{ collection.image | image_url: width: 600 | image_tag: widths: '300, 600', sizes: '(max-width: 900px) 100vw, 33vw', alt: coll_alt, width: 600, height: 600, loading: 'lazy' }}
+                {{ collection.image | image_url: width: 800 | image_tag: widths: '300, 400, 600, 800', sizes: '(max-width: 749px) 92vw, 380px', alt: coll_alt, loading: 'lazy' }}
+                {% render 'pdp-marco', class: 'collist-card__marco' %}
               </div>
             {%- else -%}
               <div class="collist-card__img collist-card__img--placeholder">
@@ -60,17 +61,19 @@
 <style>
 .collist-header { text-align: center; margin-bottom: 56px; }
 .collist-header h1 { color: var(--ink-900); margin: 0; }
-.collist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
-.collist-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 16px; overflow: hidden; background: var(--paper); transition: transform .2s, box-shadow .2s; }
-.collist-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(42,41,51,.10); }
-.collist-card__img { aspect-ratio: 1; overflow: hidden; }
-.collist-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
-.collist-card:hover .collist-card__img img { transform: scale(1.04); }
-.collist-card__img--placeholder { display: flex; align-items: center; justify-content: center; background: var(--oat); }
-.collist-card__body { padding: 20px 24px 24px; }
+.collist-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 40px; }
+.collist-card { flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; text-align: center; text-decoration: none; color: inherit; }
+.collist-card__img { position: relative; aspect-ratio: 4 / 5; }
+.collist-card__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; padding: 5%; box-sizing: border-box; -webkit-clip-path: url(#kyn-marco-clip); clip-path: url(#kyn-marco-clip); }
+.collist-card__marco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: transform .4s; }
+.collist-card:hover .collist-card__marco { transform: rotate(-1.2deg) scale(1.01); }
+.collist-card:focus-visible { outline: 2px solid var(--periwinkle-700); outline-offset: 6px; border-radius: 16px; }
+.collist-card__img--placeholder { display: flex; align-items: center; justify-content: center; }
+.collist-card__body { padding: 18px 12px 0; display: flex; flex-direction: column; flex: 1; }
 .collist-card__title { font-weight: 600; color: var(--ink-900); margin: 0 0 6px; }
-.collist-card__desc { color: var(--ink-500); margin: 0 0 12px; line-height: 1.5; }
-.collist-card__cta { font-weight: 500; color: var(--periwinkle-600); letter-spacing: .04em; }
+.collist-card__desc { color: var(--ink-700); margin: 0 0 14px; line-height: 1.5; }
+.collist-card__cta { font-weight: 500; color: var(--periwinkle-800); letter-spacing: .04em; margin-top: auto; }
+@media (prefers-reduced-motion: reduce) { .collist-card__marco { transition: none; } .collist-card:hover .collist-card__marco { transform: none; } }
 .pagination { text-align: center; margin-top: 56px; }
 
 #main-list-collections-{{ section.id }} .collist-header h1{
@@ -90,6 +93,7 @@
   font-size: {{ section.settings.card_cta_size }}px;
 }
 @media (max-width: 749px){
+  .collist-card { flex-basis: 100%; }
   #main-list-collections-{{ section.id }} .collist-header h1{ font-size: {{ section.settings.heading_size | times: 0.62 | round }}px; }
 }
 </style>
