@@ -82,4 +82,10 @@
       {%- endif -%}
     {%- endfor -%}
   </div>
+
+  {%- comment -%} El carabiner es la única pieza de aluminio: se aclara donde se elige {%- endcomment -%}
+  {%- assign valores_lc = option.values | join: ',' | downcase -%}
+  {%- if valores_lc contains 'carabiner' -%}
+    <p class="kyn-option__nota">{{ 'products.constructor.carabiner_note' | t }}</p>
+  {%- endif -%}
 </div>

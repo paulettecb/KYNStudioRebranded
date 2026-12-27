@@ -208,6 +208,12 @@
   font-style: italic;
 }
 
+.kyn-option__nota {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-700);
+}
 .kyn-swatches {
   display: flex;
   flex-wrap: wrap;
