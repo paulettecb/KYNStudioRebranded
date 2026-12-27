@@ -9,7 +9,7 @@
         "title": "Hecho para mojarse",
         "spark_word": "mojarse",
         "text": "<p>Lluvia, lodo, mar o un charco con mala fama. El BioThane® se enjuaga y sale a la calle otra vez.</p>",
-        "image": "shopify://shop_images/kyn-pirineos.jpg",
+        "image": "shopify://shop_images/kyn-tres-perros-frente.jpg",
         "foto_izquierda": false,
         "cta_label": "Ver el sistema",
         "cta_link": "/collections/the-kyn-modular-system"
@@ -19,7 +19,7 @@
       "type": "material-capas",
       "settings": {
         "eyebrow": "Cómo está hecho",
-        "title": "Tejido por dentro, sellado por fuera",
+        "title": "Tejido y sellado",
         "spark_word": "sellado",
         "text": "<p>La fuerza viene del centro. El recubrimiento la protege por los dos lados.</p>"
       },
@@ -209,7 +209,7 @@
         "eyebrow": "La otra mitad",
         "title": "Y se cierra con latón",
         "spark_word": "latón",
-        "text": "<p>Una cinta así merece un herraje a su altura. Usamos latón sólido en cada broche, argolla y remache.</p>",
+        "text": "<p>Una cinta así merece un herraje a su altura. Usamos latón sólido en cada broche y argolla.</p>",
         "image": "shopify://shop_images/kyn-herraje-mosqueton.jpg",
         "foto_izquierda": false,
         "cta_label": "Por qué latón sólido",
