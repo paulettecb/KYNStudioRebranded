@@ -5,6 +5,7 @@
   function pieza(el) {
     var lienzo = el.querySelector('canvas');
     var ctx = lienzo.getContext('2d');
+    var cuerpo = new Path2D('M150 140C92 140 58 184 58 240C58 300 98 340 150 340C202 340 242 300 242 240C242 184 208 140 150 140Z');
     var antes = null, camino = 0;
 
     function pintar() {
@@ -17,7 +18,7 @@
       ctx.lineWidth = 23; ctx.beginPath(); ctx.arc(150, 56, 32, 0, Math.PI * 2); ctx.stroke();
       ctx.lineWidth = 31; ctx.beginPath(); ctx.moveTo(150, 100); ctx.lineTo(150, 126); ctx.stroke();
       ctx.lineWidth = 47;
-      ctx.stroke(new Path2D('M150 140C92 140 58 184 58 240C58 300 98 340 150 340C202 340 242 300 242 240C242 184 208 140 150 140Z'));
+      ctx.stroke(cuerpo);
       antes = null; camino = 0;
       el.classList.remove('is-raspada');
     }
@@ -33,9 +34,11 @@
         ctx.arc(x + (Math.random() - 0.5) * 30, y + (Math.random() - 0.5) * 30, 1 + Math.random() * 3, 0, Math.PI * 2);
         ctx.fill();
       }
-      camino += Math.hypot(x - antes[0], y - antes[1]);
+      ctx.lineWidth = 47;
+      /* solo cuenta lo que se raspa sobre el metal */
+      if (ctx.isPointInStroke(cuerpo, x * 2, y * 2)) camino += Math.hypot(x - antes[0], y - antes[1]);
       antes = [x, y];
-      if (camino > 160) el.classList.add('is-raspada');
+      if (camino > 90) el.classList.add('is-raspada');
     }
 
     function punto(e) {
