@@ -413,6 +413,8 @@ p{margin:0;}
 .historia--oscuro .historia__title .spark{color:var(--periwinkle-300);}
 .historia--oscuro .historia__rte{color:var(--periwinkle-100);}
 .historia--oscuro .eyebrow{color:var(--periwinkle-200);}
+.historia--oscuro .historia__datos strong{color:#fff;}
+.historia--oscuro .historia__datos span{color:var(--periwinkle-100);}
 .historia-fotos{overflow:hidden;}
 .historia-fotos__head{text-align:center;}
 .historia-fotos__head p{color:var(--ink-700);font-size:18px;margin:0;}

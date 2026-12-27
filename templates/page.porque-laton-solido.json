@@ -87,8 +87,8 @@
       "settings": {
         "tono": "claro",
         "eyebrow": "Cuidado",
-        "title": "Un trapo y ya",
-        "spark_word": "ya",
+        "title": "Basta un trapo",
+        "spark_word": "trapo",
         "text": "<p>Si fue al mar, enjuágalo con agua dulce ese mismo día. La sal es lo que más lo marca.</p>",
         "image": "shopify://shop_images/kyn-border-collie-mirando.jpg",
         "foto_izquierda": true
@@ -171,9 +171,9 @@
       "settings": {
         "tono": "oscuro",
         "eyebrow": "La otra mitad",
-        "title": "Y se une con BioThane®",
-        "spark_word": "",
-        "text": "<p>La cinta que se enjuaga y sale a la calle otra vez. Conoce por qué la elegimos.</p>",
+        "title": "Y se une con la cinta",
+        "spark_word": "cinta",
+        "text": "<p>BioThane® se enjuaga y sale a la calle otra vez. Conoce por qué la elegimos.</p>",
         "image": "shopify://shop_images/kyn-biothane-rollos.jpg",
         "foto_izquierda": false,
         "cta_label": "Por qué BioThane®",
