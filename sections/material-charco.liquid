@@ -10,6 +10,7 @@
 {%- endif -%}
 {%- assign primera = section.blocks.first.settings.prueba | default: 'agua' -%}
 {%- assign aro = 'M110 34C160 34 184 72 184 116C184 168 152 200 110 200C68 200 36 168 36 116C36 72 60 34 110 34Z' -%}
+{%- assign mancha = 'M0-16C6-24 14-18 12-10C22-12 26-2 17 3C24 12 14 20 6 14C4 24-8 22-8 13C-18 18-24 8-15 2C-24-4-18-14-9-10C-12-18-4-22 0-16Z' -%}
 {%- assign materiales = 'biothane,cuero,nylon' | split: ',' -%}
 
 <section id="charco-{{ section.id }}" class="section historia charco" data-charco>
@@ -28,8 +29,8 @@
 
     <div class="charco__pista" data-prueba="{{ primera }}" aria-hidden="true">
       <svg class="charco__agua" viewBox="0 0 1000 120" preserveAspectRatio="none">
-        <path fill="var(--periwinkle-300)" d="M20 62C30 22 150 30 260 18C400 4 520 20 660 12C800 4 960 16 984 54C1000 92 860 104 720 108C560 114 430 104 280 112C140 118 8 106 20 62Z"/>
-        <path fill="var(--periwinkle-200)" d="M90 58C120 36 220 42 320 34C460 24 560 36 680 30C800 26 900 36 912 56C920 78 800 84 680 86C540 90 440 82 310 88C190 92 70 84 90 58Z"/>
+        <path class="charco__orilla" d="M20 62C30 22 150 30 260 18C400 4 520 20 660 12C800 4 960 16 984 54C1000 92 860 104 720 108C560 114 430 104 280 112C140 118 8 106 20 62Z"/>
+        <path class="charco__centro" d="M90 58C120 36 220 42 320 34C460 24 560 36 680 30C800 26 900 36 912 56C920 78 800 84 680 86C540 90 440 82 310 88C190 92 70 84 90 58Z"/>
       </svg>
       {%- for m in materiales -%}
         <svg class="charco__collar charco__collar--{{ m }}" viewBox="0 0 220 320">
@@ -41,7 +42,7 @@
               <path class="charco__base" d="{{ aro }}"/>
               {%- case m -%}
                 {%- when 'biothane' -%}
-                  <path class="charco__brillo" d="M54 84C62 60 82 46 106 44"/>
+                  <path class="charco__brillo" d="M34 94C41 64 64 38 98 30"/>
                 {%- when 'cuero' -%}
                   <path class="charco__puntada" d="M110 25C166 25 193 68 193 116C193 174 157 209 110 209C63 209 27 174 27 116C27 68 54 25 110 25Z"/>
                   <path class="charco__puntada" d="M110 43C154 43 175 76 175 116C175 162 147 191 110 191C73 191 45 162 45 116C45 76 66 43 110 43Z"/>
@@ -64,11 +65,11 @@
               <g class="charco__fx charco__fx--lodo" fill="#5B4032">
                 {%- case m -%}
                   {%- when 'biothane' -%}
-                    <g class="charco__resbala"><path d="M30 120c-8 12 0 26 12 26s18-14 10-26-16-10-22 0z"/><path d="M170 140c-8 10-2 24 10 24s16-12 10-24-14-8-20 0z"/><path d="M92 188c-4 12 6 22 18 20s14-14 6-22-20-8-24 2z"/></g>
+                    <g class="charco__resbala"><path transform="translate(38 128) rotate(0) scale(0.9)" d="{{ mancha }}"/><path transform="translate(180 146) rotate(40) scale(0.8)" d="{{ mancha }}"/><path transform="translate(104 198) rotate(80) scale(0.8)" d="{{ mancha }}"/></g>
                   {%- when 'cuero' -%}
-                    <path d="M26 112c-10 14 0 32 16 30s18-18 10-30-18-12-26 0z"/><path d="M168 146c-8 12-2 28 12 26s16-14 10-26-16-10-22 0z"/><path d="M92 188c-4 14 8 24 20 22s14-16 6-24-22-8-26 2z"/>
+                    <path transform="translate(38 128) rotate(0) scale(1)" d="{{ mancha }}"/><path transform="translate(180 150) rotate(40) scale(0.9)" d="{{ mancha }}"/><path transform="translate(104 198) rotate(80) scale(0.9)" d="{{ mancha }}"/><circle cx="56" cy="164" r="4"/><circle cx="186" cy="112" r="4"/>
                   {%- when 'nylon' -%}
-                    <path d="M22 96c-10 18 0 46 20 44s22-26 12-44-22-18-32 0z"/><path d="M162 132c-12 16-4 42 16 40s22-22 14-40-20-16-30 0z"/><path d="M82 182c-8 20 12 34 32 32s22-24 8-36-34-12-40 4z"/><path d="M150 52c-8 12 0 28 14 26s14-16 8-26-16-10-22 0z"/><path d="M62 42c-8 10 0 24 12 22s14-14 6-22-14-8-18 0z"/>
+                    <path transform="translate(38 122) rotate(0) scale(1.5)" d="{{ mancha }}"/><path transform="translate(182 150) rotate(40) scale(1.4)" d="{{ mancha }}"/><path transform="translate(100 198) rotate(80) scale(1.5)" d="{{ mancha }}"/><path transform="translate(160 56) rotate(20) scale(1.05)" d="{{ mancha }}"/><path transform="translate(66 54) rotate(60) scale(0.95)" d="{{ mancha }}"/><circle cx="56" cy="170" r="5"/><circle cx="186" cy="102" r="5"/><circle cx="112" cy="36" r="4"/><circle cx="146" cy="190" r="5"/>
                 {%- endcase -%}
               </g>
 
@@ -107,7 +108,7 @@
               </g>
             </g>
           </g>
-          <g class="charco__salpica" fill="#fff"><circle cx="52" cy="236" r="7"/><circle cx="30" cy="256" r="5"/><circle cx="76" cy="222" r="5"/><circle cx="168" cy="236" r="7"/><circle cx="190" cy="256" r="5"/><circle cx="144" cy="222" r="5"/></g>
+          <g class="charco__salpica"><circle cx="52" cy="236" r="7"/><circle cx="30" cy="256" r="5"/><circle cx="76" cy="222" r="5"/><circle cx="168" cy="236" r="7"/><circle cx="190" cy="256" r="5"/><circle cx="144" cy="222" r="5"/></g>
         </svg>
       {%- endfor -%}
     </div>

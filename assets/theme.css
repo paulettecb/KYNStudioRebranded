@@ -477,7 +477,12 @@ p{margin:0;}
 .charco__pruebas button:focus-visible{outline:3px solid var(--periwinkle-800);outline-offset:3px;}
 .charco__pista{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:34px auto 0;}
 .charco__agua{position:absolute;left:-2%;bottom:0;width:104%;height:30%;}
-.charco__collar{position:relative;display:block;width:100%;max-width:270px;margin:0 auto;height:auto;overflow:visible;}
+.charco__orilla{fill:var(--periwinkle-500);transition:fill .5s .3s;}
+.charco__centro{fill:var(--periwinkle-400);transition:fill .5s .3s;}
+[data-prueba="lodo"] .charco__orilla{fill:#6B4D3E;}
+[data-prueba="lodo"] .charco__centro{fill:#7F5F4E;}
+[data-prueba="lodo"] .charco__salpica{fill:#6B4D3E;}
+.charco__collar{position:relative;display:block;width:100%;max-width:236px;margin:0 auto;height:auto;overflow:visible;}
 .charco__base{fill:none;stroke-width:30;transition:stroke .4s .7s;}
 .charco__collar--biothane .charco__base{stroke:var(--periwinkle-600);}
 .charco__collar--cuero .charco__base{stroke:#9A5B33;}
@@ -490,6 +495,7 @@ p{margin:0;}
 .charco__fx{opacity:0;transition:opacity .15s;}
 [data-prueba="agua"] .charco__fx--agua,[data-prueba="lodo"] .charco__fx--lodo,[data-prueba="olor"] .charco__fx--olor,[data-prueba="mantenimiento"] .charco__fx--mantenimiento,[data-prueba="tacto"] .charco__fx--tacto{opacity:1;transition:opacity .35s .75s;}
 .charco__salpica,.charco__onda{opacity:0;}
+.charco__salpica{fill:#fff;}
 .charco__salto,.charco__salpica,.charco__onda,.charco__fx g{transform-box:view-box;}
 .charco__resultados{max-width:980px;margin:18px auto 0;}
 .charco__fila{margin:26px 0 10px;text-align:center;font-size:19px;}
