@@ -9,7 +9,7 @@
         "title": "KYN nació en el asfalto.",
         "spark_word": "asfalto",
         "text": "<p>Hola, somos Paulette y Kenna. Vinimos a contarte cómo empezó todo.</p>",
-        "image": "shopify://shop_images/kyn-kenna-01.png",
+        "image": "shopify://shop_images/kyn-kenna-01.jpg",
         "foto_izquierda": false
       }
     },
@@ -21,7 +21,7 @@
         "title": "Una verdad incómoda.",
         "spark_word": "incómoda",
         "text": "<p>KYN salió de la vida compartida con Kenna, mi Border Collie. Juntas atravesamos procesos de salud, entrenamiento, pérdidas y bajones de salud mental.</p><p>Todo eso nos enseñó algo. En los momentos críticos, el equipo no debería ser una variable de error.</p><p>Necesitábamos algo que estuviera a nuestra altura.</p>",
-        "image": "shopify://shop_images/kyn-kenna-04.png",
+        "image": "shopify://shop_images/kyn-kenna-04.jpg",
         "foto_izquierda": true
       }
     },
@@ -31,37 +31,37 @@
         "foto-2": {
           "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/kyn-kenna-02.png"
+            "image": "shopify://shop_images/kyn-kenna-02.jpg"
           }
         },
         "foto-5": {
           "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/kyn-kenna-05.png"
+            "image": "shopify://shop_images/kyn-kenna-05.jpg"
           }
         },
         "foto-3": {
           "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/kyn-kenna-03.png"
+            "image": "shopify://shop_images/kyn-kenna-03.jpg"
           }
         },
         "foto-8": {
           "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/kyn-kenna-08.png"
+            "image": "shopify://shop_images/kyn-kenna-08.jpg"
           }
         },
         "foto-7": {
           "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/kyn-kenna-07.png"
+            "image": "shopify://shop_images/kyn-kenna-07.jpg"
           }
         },
         "foto-6": {
           "type": "foto",
           "settings": {
-            "image": "shopify://shop_images/kyn-kenna-06.png"
+            "image": "shopify://shop_images/kyn-kenna-06.jpg"
           }
         }
       },
@@ -88,7 +88,7 @@
         "title": "Me negué a que suficiente fuera el estándar.",
         "spark_word": "suficiente",
         "text": "<p>Descubrí que en México el equipo resistente era sinónimo de básico, tosco o poco estético.</p><p>En otros países el BioThane® ya era el estándar de alto desempeño. Aquí seguíamos con materiales que absorben humedad, guardan olores y fallan bajo presión.</p>",
-        "image": "shopify://shop_images/kyn-biothane-rollos.png",
+        "image": "shopify://shop_images/kyn-biothane-rollos.jpg",
         "foto_izquierda": false
       }
     },
@@ -100,7 +100,7 @@
         "title": "Extraordinario, pero incomprendido.",
         "spark_word": "Extraordinario",
         "text": "<p>Es una cinta técnica de poliéster, recubierta con un polímero sellado. En el Atelier KYN la llevamos a su máximo potencial, con latón sólido y ensamblaje mecánico de precisión.</p>",
-        "image": "shopify://shop_images/kyn-herraje-mosqueton.png",
+        "image": "shopify://shop_images/kyn-herraje-mosqueton.jpg",
         "foto_izquierda": true,
         "cta_label": "Por qué BioThane®",
         "cta_link": "/pages/why-biothane"
