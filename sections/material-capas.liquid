@@ -1,0 +1,86 @@
+{%- comment -%} KYN: dibujo de las capas del material con su explicación. Cada bloque explica una capa, en orden de arriba a abajo. {%- endcomment -%}
+{%- assign heading = section.settings.title | escape -%}
+{%- assign spark = section.settings.spark_word | escape -%}
+{%- if spark != blank -%}
+  {%- capture spark_html -%}<span class="spark">{{ spark }}</span>{%- endcapture -%}
+  {%- assign heading = heading | replace_first: spark, spark_html -%}
+{%- endif -%}
+
+<section id="capas-{{ section.id }}" class="section historia historia--oscuro capas">
+  <div class="container capas__grid">
+    <svg class="capas__dibujo" viewBox="0 0 540 440" role="img" aria-label="{{ section.settings.alt | escape }}">
+      <defs>
+        <pattern id="capas-trama-{{ section.id }}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="matrix(.95 -.31 .94 .34 0 0)">
+          <rect width="16" height="16" fill="#fff"/>
+          <path d="M0 4h8M8 12h8" stroke="var(--periwinkle-500)" stroke-width="5"/>
+          <path d="M4 8v8M12 0v8" stroke="var(--periwinkle-300)" stroke-width="5"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="var(--periwinkle-300)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round">
+        <path d="M60 120v220M200 170v220M480 80v220"/>
+      </g>
+      <g stroke-linejoin="round" stroke-width="3">
+        <g stroke="var(--periwinkle-700)">
+          <path fill="var(--periwinkle-500)" d="M60 340l140 50v22L60 362z"/>
+          <path fill="var(--periwinkle-500)" d="M200 390l280-90v22l-280 90z"/>
+          <path fill="var(--periwinkle-300)" d="M60 340l280-90 140 50-280 90z"/>
+        </g>
+        <g stroke="var(--periwinkle-300)">
+          <path fill="var(--periwinkle-200)" d="M60 230l140 50v14L60 244z"/>
+          <path fill="var(--periwinkle-200)" d="M200 280l280-90v14l-280 90z"/>
+          <path fill="url(#capas-trama-{{ section.id }})" d="M60 230l280-90 140 50-280 90z"/>
+        </g>
+        <g stroke="var(--periwinkle-700)">
+          <path fill="var(--periwinkle-500)" d="M60 120l140 50v22L60 142z"/>
+          <path fill="var(--periwinkle-500)" d="M200 170l280-90v22l-280 90z"/>
+          <path fill="var(--periwinkle-300)" d="M60 120l280-90 140 50-280 90z"/>
+        </g>
+      </g>
+      <g fill="#fff">
+        <path d="M250 74c-12 18-20 27-20 37a20 20 0 0 0 40 0c0-10-8-19-20-37z"/>
+        <path d="M322 62c-8 12-13 18-13 25a13 13 0 0 0 26 0c0-7-5-13-13-25z"/>
+      </g>
+      <g font-size="20" font-weight="800" text-anchor="middle" fill="var(--periwinkle-800)">
+        <circle cx="60" cy="120" r="20" fill="#fff"/><text x="60" y="127">1</text>
+        <circle cx="60" cy="230" r="20" fill="#fff"/><text x="60" y="237">2</text>
+        <circle cx="60" cy="340" r="20" fill="#fff"/><text x="60" y="347">3</text>
+      </g>
+    </svg>
+
+    <div class="historia__text">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="historia__title">{{ heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="historia__rte">{{ section.settings.text }}</div>{%- endif -%}
+      <ol class="capas__lista">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <strong>{{ block.settings.capa | escape }}</strong>
+            <span>{{ block.settings.texto | escape }}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material, capas",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Texto pequeño" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Tres capas, una cinta" },
+    { "type": "text", "id": "spark_word", "label": "Palabra destacada", "info": "Tiene que estar en el título" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "alt", "label": "Descripción del dibujo", "default": "Capas del BioThane®: recubrimiento, tejido de poliéster y recubrimiento" }
+  ],
+  "blocks": [
+    { "type": "capa", "name": "Capa", "settings": [
+      { "type": "text", "id": "capa", "label": "Capa", "default": "Recubrimiento" },
+      { "type": "text", "id": "texto", "label": "Explicación" }
+    ] }
+  ],
+  "presets": [ { "name": "Material, capas" } ]
+}
+{% endschema %}
