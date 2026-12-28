@@ -169,7 +169,8 @@
           {% render 'product-swatches',
             option: option,
             option_index: forloop.index0,
-            section_id: section.id
+            section_id: section.id,
+            product_handle: product.handle
           %}
         {%- endfor -%}
       {%- endunless -%}

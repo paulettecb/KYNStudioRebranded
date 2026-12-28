@@ -34,8 +34,8 @@
     <meta property="og:image:width" content="1200">
     <meta name="twitter:image" content="https:{{ kyn_social_image | image_url: width: 1200 }}">
   {%- else -%}
-    <meta property="og:image" content="https:{{ 'kyn-logo.png' | asset_url }}">
-    <meta name="twitter:image" content="https:{{ 'kyn-logo.png' | asset_url }}">
+    <meta property="og:image" content="https:{{ 'kyn-logo-oscuro.png' | asset_url }}">
+    <meta name="twitter:image" content="https:{{ 'kyn-logo-oscuro.png' | asset_url }}">
   {%- endif -%}
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:site_name" content="{{ shop.name | escape }}">
@@ -53,7 +53,7 @@
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
   {%- else -%}
-    <link rel="icon" type="image/png" href="{{ 'kyn-logo.png' | asset_url }}">
+    <link rel="icon" type="image/png" href="{{ 'kyn-logo-oscuro.png' | asset_url }}">
   {%- endif -%}
 
   {%- if template.name == 'product' -%}

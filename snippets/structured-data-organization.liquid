@@ -17,7 +17,7 @@
     "@type": "Organization",
     "name": {{ shop.name | json }},
     "url": {{ shop.url | json }},
-    "logo": {{ 'kyn-logo.png' | asset_url | prepend: 'https:' | json }},
+    "logo": {{ 'kyn-logo-oscuro.png' | asset_url | prepend: 'https:' | json }},
     "brand": { "@type": "Brand", "name": "KYN Studio" },
     "email": {{ shop.email | json }}
     {%- if same_as_list.size > 0 -%}

@@ -10,9 +10,10 @@
     - option        {Object}  — product.options_with_values item
     - option_index  {Number}  — forloop.index0 (0-based)
     - section_id    {String}  — section.id, used to keep element ids unique
+    - product_handle {String} — product.handle, para nombrar la opción del crossbody
 
   Usage:
-    {% render 'product-swatches', option: option, option_index: forloop.index0, section_id: section.id %}
+    {% render 'product-swatches', option: option, option_index: forloop.index0, section_id: section.id, product_handle: product.handle %}
 {%- endcomment -%}
 
 {%- assign option_name = option.name -%}
@@ -24,12 +25,28 @@
   {%- assign is_color_option = true -%}
 {%- endif -%}
 
+{%- comment -%}
+  Solo cambia el texto que ve la clienta. En Shopify la opción se sigue
+  llamando Primary / Secondary Finish: de ese nombre dependen las bolitas
+  de color, las fotos por color y el constructor 3D.
+{%- endcomment -%}
+{%- assign option_label = option_name -%}
+{%- if name_lc == 'primary finish' -%}
+  {%- assign option_label = 'products.options.handle' | t -%}
+{%- elsif name_lc == 'secondary finish' -%}
+  {%- if product_handle contains 'crossbody' -%}
+    {%- assign option_label = 'products.options.color' | t -%}
+  {%- else -%}
+    {%- assign option_label = 'products.options.strap' | t -%}
+  {%- endif -%}
+{%- endif -%}
+
 {%- comment -%} Light swatches need a dark check mark {%- endcomment -%}
 {%- assign light_hexes = '#c9b99a,#b8965a,#f4f0e8,#ffffff,#c9b8e8,#cccccc' | split: ',' -%}
 
 <div class="kyn-option" data-option-index="{{ option_index }}">
   <div class="kyn-option__label" id="option-label-{{ section_id }}-{{ option_index }}">
-    <span class="kyn-option__name">{{ option_name }}</span>
+    <span class="kyn-option__name">{{ option_label }}</span>
     <span class="kyn-option__value" id="option-value-{{ section_id }}-{{ option_index }}">{{ option_val }}</span>
   </div>
 
