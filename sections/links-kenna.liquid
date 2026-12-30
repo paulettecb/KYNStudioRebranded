@@ -1,0 +1,106 @@
+{%- comment -%}
+  Página de links para el perfil de Instagram (/pages/links).
+  Kenna se asoma detrás del letrero, su correa serpentea entre los links y se puede jalar.
+  Estilos en assets/kyn-links.css, movimiento en assets/kyn-links.js. Sin JS los links funcionan igual.
+{%- endcomment -%}
+{{ 'kyn-links.css' | asset_url | stylesheet_tag }}
+{%- assign colores = section.blocks | where: 'type', 'color' -%}
+
+<section class="kl" id="kl-{{ section.id }}" data-kl style="--correa: {{ colores[0].settings.color | default: '#8795d2' }}"
+  data-boop="{{ section.settings.frases_boop | newline_to_br | strip_newlines | escape }}"
+  data-jalon="{{ section.settings.frases_jalon | newline_to_br | strip_newlines | escape }}"
+  data-zoomies="{{ section.settings.frase_zoomies | escape }}"
+  data-atrapada="{{ section.settings.frase_atrapada | escape }}"
+  data-fin="{{ section.settings.frase_fin | escape }}"
+  data-trote="{{ 'kyn-kenna-trote.webp' | asset_url }}">
+  <div class="kl-col">
+    <svg class="kl-correa" aria-hidden="true"><path class="kl-c-borde"/><path class="kl-c-cinta"/><path class="kl-c-brillo"/><g class="kl-argollas"></g></svg>
+
+    <div class="kl-barra">
+      <button class="kl-son" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="kl-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="kl-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <span>Sonido</span>
+      </button>
+      {%- if colores.size > 0 -%}
+        <div class="kl-colores" role="group" aria-label="Color de la correa de Kenna">
+          {%- for block in colores -%}
+            <button type="button" class="kl-color" style="--c: {{ block.settings.color }}" data-color="{{ block.settings.color }}" data-frase="{{ block.settings.frase | escape }}"
+              aria-label="{{ block.settings.nombre | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="kl-escena">
+      <p class="kl-globo" aria-live="polite">{{ section.settings.saludo | escape }}</p>
+      <button class="kl-kenna" type="button" aria-label="Hacerle boop a Kenna">{% render 'kenna-dibujo' %}</button>
+      <h1 class="kl-letrero" aria-label="KYN Studio"><span aria-hidden="true"><i>K</i><i>Y</i><i>N</i></span></h1>
+    </div>
+    {%- if section.settings.lema != blank -%}<p class="kl-lema">{{ section.settings.lema | escape }}</p>{%- endif -%}
+
+    <ul class="kl-lista" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link' -%}
+          <li class="kl-item" {{ block.shopify_attributes }}>
+            <a class="kl-link{% if block.settings.destacado %} kl-link--top{% endif %}" href="{{ block.settings.url | default: '#' }}">
+              {%- if block.settings.image != blank -%}
+                <span class="kl-foto">{{ block.settings.image | image_url: width: 220, height: 220, crop: 'center' | image_tag: loading: 'eager', width: 110, height: 110, alt: '' }}</span>
+              {%- else -%}
+                <span class="kl-foto kl-foto--cora">{% render 'kenna-corazon' %}</span>
+              {%- endif -%}
+              <span class="kl-txt"><strong>{{ block.settings.titulo | escape }}</strong>{% if block.settings.texto != blank %}<span>{{ block.settings.texto | escape }}</span>{% endif %}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    <div class="kl-fin">
+      <button class="kl-asa" type="button" aria-label="Jalar la correa de Kenna">
+        <svg viewBox="0 0 120 170" aria-hidden="true">
+          <path class="kl-asa-borde" d="M60 26C24 54 14 92 24 122c8 24 26 32 36 32s28-8 36-32c10-30 0-68-36-96z"/>
+          <path class="kl-asa-cinta" d="M60 26C24 54 14 92 24 122c8 24 26 32 36 32s28-8 36-32c10-30 0-68-36-96z"/>
+          <rect class="kl-asa-union" x="49" y="4" width="22" height="42" rx="6"/>
+          <circle class="kl-laton" cx="60" cy="15" r="5"/><circle class="kl-laton" cx="60" cy="34" r="5"/>
+        </svg>
+        <span>{{ section.settings.texto_asa | escape }}</span>
+      </button>
+      <p class="kl-firma">paulette <span class="kl-firma-c">{% render 'kenna-corazon' %}</span> kenna</p>
+    </div>
+  </div>
+</section>
+<script src="{{ 'kyn-links.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Links con Kenna",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "saludo", "label": "Saludo de Kenna", "default": "¡Hola, humano!" },
+    { "type": "text", "id": "lema", "label": "Frase bajo el letrero", "default": "Correas para paseos con mucha cola moviéndose" },
+    { "type": "text", "id": "texto_asa", "label": "Texto del asa", "default": "¡Jálame!" },
+    { "type": "header", "content": "Lo que dice Kenna" },
+    { "type": "textarea", "id": "frases_boop", "label": "Al picarle (una por renglón)" },
+    { "type": "textarea", "id": "frases_jalon", "label": "Al jalar la correa (una por renglón)" },
+    { "type": "text", "id": "frase_zoomies", "label": "Al empezar los zoomies", "default": "¡¡ZOOMIES!! ¡Atrápame!" },
+    { "type": "text", "id": "frase_atrapada", "label": "Al atraparla", "default": "¡Me cachaste!" },
+    { "type": "text", "id": "frase_fin", "label": "Al terminar", "info": "[n] es cuántas veces la atraparon y [t] el total.", "default": "Me atrapaste [n] de [t]. ¿Otra?" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Link", "settings": [
+      { "type": "text", "id": "titulo", "label": "Título", "default": "Tu link" },
+      { "type": "text", "id": "texto", "label": "Texto chiquito" },
+      { "type": "url", "id": "url", "label": "Link" },
+      { "type": "image_picker", "id": "image", "label": "Foto" },
+      { "type": "checkbox", "id": "destacado", "label": "Destacar con el color de la correa", "default": false }
+    ] },
+    { "type": "color", "name": "Color de correa", "limit": 5, "settings": [
+      { "type": "text", "id": "nombre", "label": "Nombre", "default": "Skyline Blue" },
+      { "type": "color", "id": "color", "label": "Color", "default": "#8795d2" },
+      { "type": "text", "id": "frase", "label": "Qué dice Kenna" }
+    ] }
+  ],
+  "presets": [{ "name": "Links con Kenna" }]
+}
+{% endschema %}

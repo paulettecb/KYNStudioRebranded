@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "links-kenna",
+      "blocks": {
+        "tienda": { "type": "link", "settings": { "titulo": "Ver la tienda", "texto": "Correas, collar y crossbody", "url": "/collections/all", "image": "shopify://shop_images/kyn-tres-perros-frente.jpg", "destacado": true } },
+        "puppy": { "type": "link", "settings": { "titulo": "Puppy Potter", "texto": "¿En qué casa queda tu perro?", "url": "/test", "image": "shopify://shop_images/manada-pukis.jpg" } },
+        "historia": { "type": "link", "settings": { "titulo": "Conoce a Kenna", "texto": "Y cómo empezó todo esto", "url": "/pages/our-story", "image": "shopify://shop_images/kyn-kenna-01.jpg" } },
+        "biothane": { "type": "link", "settings": { "titulo": "¿Qué es BioThane®?", "texto": "De eso son nuestras correas", "url": "/pages/why-biothane", "image": "shopify://shop_images/kyn-biothane-rollos.jpg" } },
+        "contacto": { "type": "link", "settings": { "titulo": "Escríbenos", "texto": "¿Dudas? Aquí andamos", "url": "/pages/contact" } },
+        "skyline": { "type": "color", "settings": { "nombre": "Skyline Blue", "color": "#8795d2", "frase": "Skyline Blue. Mi color." } },
+        "olive": { "type": "color", "settings": { "nombre": "Olive District", "color": "#5f6b32", "frase": "Olive District. Huelo a pasto." } },
+        "brownstone": { "type": "color", "settings": { "nombre": "Brownstone", "color": "#8a5a3c", "frase": "Brownstone. Disimula el lodo." } },
+        "midnight": { "type": "color", "settings": { "nombre": "Midnight Harbor", "color": "#1f2b43", "frase": "Midnight Harbor. Paseo nocturno." } }
+      },
+      "block_order": ["tienda", "puppy", "historia", "biothane", "contacto", "skyline", "olive", "brownstone", "midnight"],
+      "settings": {
+        "saludo": "¡Hola, humano!",
+        "lema": "BioThane® + latón sólido, hecho en México",
+        "texto_asa": "¡Jálame!",
+        "frases_boop": "¡Boop!\n¿Traes premio?\nMás a la izquierda. Ahí.\nSoy la jefa de esto.\nOtro. Digo, si quieres.",
+        "frases_jalon": "¿¿DIJISTE PASEO??\n¿Ya? ¿Ya? ¿YAAA?",
+        "frase_zoomies": "¡¡ZOOMIES!! ¡Atrápame!",
+        "frase_atrapada": "¡Me cachaste!",
+        "frase_fin": "Me atrapaste [n] de [t]. ¿Otra?"
+      }
+    }
+  },
+  "order": ["main"]
+}

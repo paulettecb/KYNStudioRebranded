@@ -28,7 +28,12 @@
   {%- elsif template.name == 'collection' and collection.image -%}
     {%- assign kyn_social_image = collection.image -%}
   {%- endif -%}
-  {%- if kyn_social_image != blank -%}
+  {%- if template.suffix == 'links' -%}
+    <meta property="og:image" content="https:{{ 'kyn-links-miniatura.jpg' | asset_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="https:{{ 'kyn-links-miniatura.jpg' | asset_url }}">
+  {%- elsif kyn_social_image != blank -%}
     <meta property="og:image" content="https:{{ kyn_social_image | image_url: width: 1200 }}">
     <meta property="og:image:secure_url" content="https:{{ kyn_social_image | image_url: width: 1200 }}">
     <meta property="og:image:width" content="1200">
@@ -124,13 +129,13 @@
   {% render 'marco-defs' %}
   <a class="skip-link" href="#main-content">{{ 'general.skip_to_content' | t }}</a>
 
-  {%- sections 'header-group' -%}
+  {%- unless template.suffix == 'links' -%}{%- sections 'header-group' -%}{%- endunless -%}
 
   <main id="main-content" tabindex="-1">
     {{ content_for_layout }}
   </main>
 
-  {%- sections 'footer-group' -%}
+  {%- unless template.suffix == 'links' -%}{%- sections 'footer-group' -%}{%- endunless -%}
 
 </body>
 </html>
