@@ -1,19 +1,9 @@
-{%- comment -%} Kenna, border collie. El collar toma --correa; .kd-* son las partes que mueve kyn-links.js. {%- endcomment -%}
-<svg class="kd" viewBox="0 0 300 300" aria-hidden="true">
-  <path d="M62 388V300c-6-46 8-86 44-104h88c36 18 50 58 44 104v88z" fill="#23232d"/>
-  <path d="M96 388V300c-10-26-8-50 4-74l-6-18 56-14 56 14-6 18c12 24 14 48 4 74v88z" fill="#fff"/>
-  <g class="kd-cabeza">
-    <g class="kd-oreja kd-oreja-i"><path d="M66 122C44 88 36 40 50 12c4-7 10-6 16-1 26 20 48 46 56 74z" fill="#23232d"/><path d="M74 100C60 76 54 48 60 32c18 14 32 32 40 52z" fill="#6d5a68"/><path d="M52 60l-12 4 12 8-10 8 14 6" fill="#23232d"/></g>
-    <g class="kd-oreja kd-oreja-d"><path d="M234 122c22-34 30-82 16-110-4-7-10-6-16-1-26 20-48 46-56 74z" fill="#23232d"/><path d="M226 100c14-24 20-52 14-68-18 14-32 32-40 52z" fill="#6d5a68"/><path d="M248 60l12 4-12 8 10 8-14 6" fill="#23232d"/></g>
-    <path d="M150 62c-54 0-92 30-94 80-1 20 4 32 0 44l14-2-6 16 18-5c10 22 36 39 68 39s58-17 68-39l18 5-6-16 14 2c-4-12 1-24 0-44-2-50-40-80-94-80z" fill="#23232d"/>
-    <path d="M150 60c-13 1-17 14-17 32 0 26-6 40-20 55-16 14-28 28-26 48 3 26 32 41 63 41s60-15 63-41c2-20-10-34-26-48-14-15-20-29-20-55 0-18-4-31-17-32z" fill="#fff"/>
-    <g fill="#23232d" opacity=".55"><circle cx="108" cy="193" r="2.6"/><circle cx="118" cy="203" r="2.6"/><circle cx="104" cy="205" r="2.6"/><circle cx="192" cy="193" r="2.6"/><circle cx="182" cy="203" r="2.6"/><circle cx="196" cy="205" r="2.6"/></g>
-    <path d="M96 111q10-9 21-3M204 111q-10-9-21-3" fill="none" stroke="#a06a43" stroke-width="6" stroke-linecap="round"/>
-    <g class="kd-ojos"><circle cx="104" cy="139" r="17" fill="#fff"/><circle cx="196" cy="139" r="17" fill="#fff"/>
-      <g class="kd-pupilas"><circle cx="104" cy="139" r="13" fill="#8a5a3c"/><circle cx="196" cy="139" r="13" fill="#8a5a3c"/><circle cx="104" cy="139" r="8.5" fill="#17171f"/><circle cx="196" cy="139" r="8.5" fill="#17171f"/><circle cx="109" cy="133" r="4" fill="#fff"/><circle cx="201" cy="133" r="4" fill="#fff"/></g></g>
-    <g class="kd-boca"><path d="M116 197c8 9 24 9 34 2 10 7 26 7 34-2-1 24-15 38-34 38s-33-14-34-38z" fill="#5b2437"/><path class="kd-lengua" d="M131 214c8-6 30-6 38 0 3 18-4 36-19 36s-22-18-19-36z" fill="#f08bb0"/><path class="kd-lengua" d="M150 216v18" stroke="#d2668f" stroke-width="3" stroke-linecap="round"/></g>
-    <path d="M150 184v15M150 199c-10 8-27 7-36-4M150 199c10 8 27 7 36-4" fill="none" stroke="#23232d" stroke-width="4.5" stroke-linecap="round"/>
-    <g class="kd-nariz"><path d="M128 165c4-9 40-9 44 0 3 9-10 22-22 22s-25-13-22-22z" fill="#17171f"/><path d="M136 166q7-4 15-3" stroke="#6f6f80" stroke-width="4" stroke-linecap="round" fill="none"/></g>
-  </g>
-  <path class="kd-collar" d="M92 250c34 18 82 18 116 0l3 19c-36 19-86 19-122 0z"/>
-</svg>
+{%- comment -%} Kenna de caricatura asomada. Cada parte (.kd-*) la mueve kyn-links.js o kyn-links.css. {%- endcomment -%}
+<span class="kd" aria-hidden="true">
+  <img class="kd-img" src="{{ 'kyn-kenna-asoma.webp' | asset_url }}" width="508" height="372" alt="" draggable="false">
+  <svg class="kd-extras" viewBox="0 0 508 372">
+    <g class="kd-parpados" fill="#2d2c36"><ellipse cx="192" cy="268" rx="29" ry="25"/><ellipse cx="318" cy="238" rx="27" ry="24"/><path d="M168 274q22 13 46-3M296 245q22 10 42-5" fill="none" stroke="#111018" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="kd-rayas" fill="none" stroke-width="13" stroke-linecap="round"><path d="M187 84l25 27M231 63l7 40M151 118l31 14"/></g>
+    <path class="kd-amor" d="M471 222C458 200 445 187 445 170c0-14 16-19 26-4 6-17 32-22 32-3 0 20-16 36-32 59z" fill="#ff7db5" stroke="#1d1b3a" stroke-width="6" stroke-linejoin="round"/>
+  </svg>
+</span>

@@ -67,7 +67,7 @@
   };
   const mide = () => {
     const W = col.clientWidth, e = $('.kl-escena'), y0 = e.offsetTop + 208, pie = e.offsetTop + e.offsetHeight, lista = $('.kl-lista').offsetTop;
-    const nodos = [[W / 2, y0], [W / 2 + 30, y0 + 26], [W - 44, pie - 40], [W - 19, pie + 6]]; amarres = [];
+    const nodos = [[W / 2 + 70, y0 - 28], [Math.min(W / 2 + 128, W - 34), y0 - 14], [W - 21, y0 + 26], [W - 19, pie]]; amarres = [];
     items.forEach((it, i) => {
       const der = i % 2 === 0, x = der ? it.offsetLeft + it.offsetWidth + 15 : it.offsetLeft - 15, y = lista + (it.offsetParent === col ? it.offsetTop - lista : it.offsetTop), h = it.offsetHeight;
       if (i) nodos.push([der ? x - 26 : x + 26, y - 15]);
@@ -145,7 +145,7 @@
   kenna.addEventListener('click', () => {
     if (jugando) return;
     const f = frases('boop'); di(f[nb++ % f.length]);
-    fx.chillon(); gesto('boop', 160); gesto('feliz', 600); gesto(nb % 2 ? 'ladea' : 'ladea2', 750); corazones(...centro($('.kd-nariz', kenna)), 5);
+    fx.chillon(); gesto('boop', 160); gesto('feliz', 600); gesto(nb % 2 ? 'ladea' : 'ladea2', 750); corazones(...centro(kenna), 5);
   });
   $$('.kl-letrero i').forEach((l, i) => l.addEventListener('click', () => {
     tono([392, 494, 587][i], [392, 494, 587][i] * 1.01, 0.25, 'triangle');
@@ -159,11 +159,11 @@
     fx.clic(); gesto('ladea', 600); di(b.dataset.frase); empuja(4, 5, 3); empuja(Math.floor(u.length / 2), -5, 3);
   }));
 
-  /* ---------- ojos ---------- */
-  const mira = (e) => {
+  /* ---------- sigue al dedo ---------- */
+  const mira = (e) => { // se inclina hacia el dedo
     if (quieto.matches) return;
-    const [x, y] = centro(kenna), dx = e.clientX - x, dy = e.clientY - y, d = Math.hypot(dx, dy) || 1, r = Math.min(5, d / 22);
-    $('.kd-pupilas', kenna).style.transform = `translate(${(dx / d) * r}px,${(dy / d) * r}px)`;
+    const [x, y] = centro(kenna), dx = Math.max(-1, Math.min(1, (e.clientX - x) / 200)), dy = Math.max(-1, Math.min(1, (e.clientY - y) / 400));
+    kenna.style.transform = `translate(${(dx * 7).toFixed(1)}px,${(dy * 2).toFixed(1)}px) rotate(${(dx * 3).toFixed(1)}deg)`;
   };
   addEventListener('pointermove', mira, { passive: true }); addEventListener('pointerdown', mira, { passive: true });
   let sy = scrollY;
@@ -172,18 +172,28 @@
   /* ---------- zoomies: se asoma detrás de los links y hay que atraparla ---------- */
   let jugando = false;
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const trote = new Image(); trote.src = root.dataset.trote; trote.alt = '';
+  async function trota() { // cruza la pantalla dando brincos
+    if (quieto.matches) return;
+    const c = document.createElement('div'); c.className = 'kl-trote'; c.appendChild(trote);
+    c.style.top = scrollY - col.getBoundingClientRect().top - scrollY + innerHeight * 0.42 + 'px'; col.appendChild(c);
+    const W = col.clientWidth, b = trote.animate([{ transform: 'translateY(0) rotate(5deg)' }, { transform: 'translateY(-46px) rotate(-7deg)' }, { transform: 'translateY(0) rotate(5deg)' }], { duration: 290, iterations: Infinity, easing: 'ease-in-out' });
+    await c.animate([{ transform: 'translateX(-260px)' }, { transform: `translateX(${W + 60}px)` }], { duration: 1050, easing: 'linear' }).finished; fx.zum();
+    await c.animate([{ transform: `translateX(${W + 60}px) scaleX(-1)` }, { transform: 'translateX(-260px) scaleX(-1)' }], { duration: 850, easing: 'linear' }).finished;
+    b.cancel(); c.remove();
+  }
   async function zoomies() {
     if (!items.length) return;
     jugando = true; const total = 6; let n = 0, antes = -1;
     di(root.dataset.zoomies); fx.zum(); await espera(750);
-    root.classList.add('fuera');
+    root.classList.add('fuera'); await trota();
     for (let v = 0; v < total; v++) {
       // solo detrás de links que están a la vista
-      let ops = items.map((it, i) => i).filter((i) => { const r = items[i].getBoundingClientRect(); return i !== antes && r.top > 60 && r.top < innerHeight - 30; });
+      let ops = items.map((it, i) => i).filter((i) => { const r = items[i].getBoundingClientRect(); return i !== antes && r.top > 110 && r.top < innerHeight - 30; });
       if (!ops.length) ops = [items.length - 1];
       const i = azar(ops); antes = i;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'kl-asoma'; b.setAttribute('aria-label', 'Atrapar a Kenna');
-      b.appendChild($('.kd', kenna).cloneNode(true)); b.style.left = 8 + Math.random() * (items[i].offsetWidth - 128) + 'px';
+      b.appendChild($('.kd', kenna).cloneNode(true)); b.style.left = 8 + Math.random() * (items[i].offsetWidth - 166) + 'px';
       items[i].prepend(b); b.getBoundingClientRect(); b.classList.add('arriba'); fx.zum();
       let ok = false;
       const atrapa = new Promise((r) => b.addEventListener('click', () => { if (ok) return; ok = true; n++; fx.chillon(); corazones(...centro(b), 8); di(root.dataset.atrapada); r(); }));

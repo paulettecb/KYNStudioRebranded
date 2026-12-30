@@ -18,16 +18,14 @@
 .kl-color[aria-pressed=true]::before{transform:scale(1.24);box-shadow:0 0 0 2.5px var(--laton)}
 
 .kl-escena{position:relative;height:300px;margin:0 -10px}
-.kl .kl-kenna{position:absolute;left:50%;top:26px;width:212px;margin-left:-106px;z-index:1;display:block;touch-action:manipulation}
-.kd{display:block;width:100%;overflow:visible}
-.kd-collar{fill:var(--correa);stroke:rgba(0,0,0,.2);stroke-width:2}
-.kd-cabeza{transform-origin:150px 235px;transition:transform .45s var(--rebote)}
-.kd-oreja{transition:transform .3s var(--rebote)}.kd-oreja-i{transform-origin:92px 104px}.kd-oreja-d{transform-origin:208px 104px}
-.kd-pupilas{transition:transform .12s linear}.kd-ojos{transform-origin:150px 139px}.kd-nariz{transform-origin:150px 175px;transition:transform .2s var(--rebote)}
-.kd-lengua{transform-origin:150px 212px}
+.kl .kl-kenna{position:absolute;left:50%;top:32px;width:256px;margin-left:-128px;z-index:3;display:block;touch-action:manipulation;clip-path:inset(-60px -60px 0 -60px)}
+.kd{position:relative;display:block;width:100%;transform-origin:50% 92%;transition:transform .45s var(--rebote);user-select:none;-webkit-user-select:none}
+.kd-img{display:block;width:100%;height:auto;pointer-events:none}
+.kd-extras{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.kd-parpados{opacity:0}.kd-rayas{stroke:var(--fuerte);opacity:0;transition:opacity .15s}
+.kd-amor{transform-box:fill-box;transform-origin:50% 90%}
 .kl-letrero{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:2;text-align:center;font-family:'Friendship','Hanken Grotesk',cursive;font-weight:500;font-size:118px;white-space:nowrap;line-height:.8;letter-spacing:.01em;color:var(--fuerte);pointer-events:none;transition:color .45s}
 .kl-letrero i{font-style:normal;display:inline-block;transition:transform .4s var(--rebote);pointer-events:auto;-webkit-text-stroke:9px var(--fondo);paint-order:stroke fill}
-.kl-patas{position:absolute;left:50%;bottom:76px;width:270px;margin-left:-135px;z-index:3;pointer-events:none}
 .kl-globo{position:absolute;z-index:4;top:0;left:50%;transform:translateX(-50%);max-width:300px;width:max-content;margin:0;padding:8px 16px;border-radius:20px;background:#fff;color:#2a2933;font-weight:700;font-size:16px;line-height:1.25;text-align:center;box-shadow:0 5px 16px rgba(47,54,88,.16)}
 .kl-globo::after{content:"";position:absolute;left:50%;bottom:-7px;width:16px;height:16px;margin-left:-8px;background:inherit;transform:rotate(45deg);border-radius:3px}
 .kl-lema{position:relative;z-index:2;margin:14px auto 0;max-width:240px;text-align:center;font-weight:600;font-size:16px;line-height:1.35;text-wrap:balance}
@@ -60,24 +58,26 @@
 .kl-firma{margin:26px 0 0;font-family:'Farmhouse',cursive;font-size:30px;line-height:1.3}
 .kl-firma-c{color:var(--pop-magenta,#e85da0);display:inline-block;width:18px;margin:0 6px}
 
-.kl-asoma{position:absolute;z-index:1;width:112px;top:-64px;transform:translateY(80px);transition:transform .28s var(--rebote)}
-.kl .kl-asoma{display:block}.kl-asoma.arriba{transform:none}
+/* la caja recorta por abajo: Kenna sube desde detrás del link y apoya las patas en la orilla */
+.kl .kl-asoma{position:absolute;display:block;z-index:3;width:150px;height:112px;top:-104px;clip-path:inset(-20px -20px 0 -20px)}
+.kl-asoma .kd{transform:translateY(106%);transition:transform .28s var(--rebote)}.kl-asoma.arriba .kd{transform:none}
 .kl-cora{position:fixed;z-index:50;width:24px;color:var(--pop-magenta,#e85da0);pointer-events:none}
 
 /* gestos de Kenna */
-.kl.ladea .kd-cabeza{transform:rotate(13deg)}.kl.ladea2 .kd-cabeza{transform:rotate(-13deg)}
-.kl.feliz .kd-oreja-i{transform:rotate(-12deg)}.kl.feliz .kd-oreja-d{transform:rotate(12deg)}
-.kl.boop .kd-nariz{transform:scale(1.25,.8)}
-.kl.fuera .kl-kenna>.kd{transform:translateY(290px)}.kl .kl-kenna>.kd{transition:transform .35s var(--suave)}
-.kl-kenna{clip-path:inset(-60px -60px -62px -60px)}
-.kl.fuera .kl-patas{opacity:0}
+.kl.ladea .kl-kenna>.kd{transform:rotate(6deg) translateY(-4px)}.kl.ladea2 .kl-kenna>.kd{transform:rotate(-6deg) translateY(-4px)}
+.kl.boop .kl-kenna>.kd{transform:scale(1.07,.88)}
+.kl.feliz .kd-rayas{opacity:1}
+.kl.fuera .kl-kenna>.kd{transform:translateY(118%);transition:transform .3s var(--suave)}
+.kl-trote{position:absolute;z-index:6;top:150px;left:0;width:210px;pointer-events:none}.kl-trote img{display:block;width:100%}
+
 @media (prefers-reduced-motion:no-preference){
-  .kd-lengua{animation:kl-jadeo .5s ease-in-out infinite alternate}.kd-ojos{animation:kl-parpadeo 4.6s infinite}
+  .kd-img{transform-origin:50% 100%;animation:kl-respira 1.9s ease-in-out infinite alternate}.kd-parpados{animation:kl-parpadeo 4.6s infinite}.kd-amor{animation:kl-late 1.3s ease-in-out infinite}
   .kl-asa span{animation:kl-llama 2.4s 2s ease-in-out 4}
   .kl-item{animation:kl-entra .5s var(--suave) backwards}.kl-item:nth-child(2){animation-delay:.06s}.kl-item:nth-child(3){animation-delay:.12s}.kl-item:nth-child(4){animation-delay:.18s}.kl-item:nth-child(5){animation-delay:.24s}
 }
-@keyframes kl-jadeo{to{transform:scaleY(1.1)}}
-@keyframes kl-parpadeo{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes kl-respira{to{transform:scaleY(1.018)}}
+@keyframes kl-parpadeo{0%,95.9%,99%,100%{opacity:0}96%,98.9%{opacity:1}}
+@keyframes kl-late{0%,40%,100%{transform:none}15%{transform:scale(1.18)}28%{transform:scale(.97)}}
 @keyframes kl-llama{0%,60%,100%{transform:none}30%{transform:translateY(7px)}}
 @keyframes kl-entra{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){.kl *,.kl{transition:none!important;animation:none!important}}

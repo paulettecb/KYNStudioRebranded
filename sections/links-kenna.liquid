@@ -11,7 +11,8 @@
   data-jalon="{{ section.settings.frases_jalon | newline_to_br | strip_newlines | escape }}"
   data-zoomies="{{ section.settings.frase_zoomies | escape }}"
   data-atrapada="{{ section.settings.frase_atrapada | escape }}"
-  data-fin="{{ section.settings.frase_fin | escape }}">
+  data-fin="{{ section.settings.frase_fin | escape }}"
+  data-trote="{{ 'kyn-kenna-trote.webp' | asset_url }}">
   <div class="kl-col">
     <svg class="kl-correa" aria-hidden="true"><path class="kl-c-borde"/><path class="kl-c-cinta"/><path class="kl-c-brillo"/><g class="kl-argollas"></g></svg>
 
@@ -34,10 +35,6 @@
       <p class="kl-globo" aria-live="polite">{{ section.settings.saludo | escape }}</p>
       <button class="kl-kenna" type="button" aria-label="Hacerle boop a Kenna">{% render 'kenna-dibujo' %}</button>
       <h1 class="kl-letrero" aria-label="KYN Studio"><span aria-hidden="true"><i>K</i><i>Y</i><i>N</i></span></h1>
-      <svg class="kl-patas" viewBox="0 0 300 60" aria-hidden="true">
-        <g id="pata"><path d="M66 6c14-7 34-6 42 4 8 11 6 34-4 40-10 5-27 5-36 0-11-7-15-36-2-44z" fill="#fff" stroke="#23232d" stroke-width="3.5"/><path d="M79 35v14M94 35v14" stroke="#23232d" stroke-width="3.5" stroke-linecap="round"/></g>
-        <g transform="matrix(-1 0 0 1 300 0)"><path d="M66 6c14-7 34-6 42 4 8 11 6 34-4 40-10 5-27 5-36 0-11-7-15-36-2-44z" fill="#fff" stroke="#23232d" stroke-width="3.5"/><path d="M79 35v14M94 35v14" stroke="#23232d" stroke-width="3.5" stroke-linecap="round"/></g>
-      </svg>
     </div>
     {%- if section.settings.lema != blank -%}<p class="kl-lema">{{ section.settings.lema | escape }}</p>{%- endif -%}
 
